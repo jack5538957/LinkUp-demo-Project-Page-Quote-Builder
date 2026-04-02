@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Full Outdoor Renovation in Markham, ON | Apex Outdoor Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ─── Reset & base ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;font-size:16px}
+body{background:#EFEFEA;font-family:'Inter',system-ui,sans-serif;color:#1A1A1A;min-height:100vh;display:flex;justify-content:center}
+
+/* ─── Phone frame ──────────────────────────────────────────── */
+.phone{
+  width:100%;max-width:393px;
+  background:#F5F3EE;
+  min-height:100dvh;
+  position:relative;overflow-x:hidden;
+}
+
+/* ─── Tokens ───────────────────────────────────────────────── */
+:root{
+  --ink:#111114;
+  --body:#38383C;
+  --sub:#6B6B72;
+  --hint:#A0A0A8;
+  --rule:#E2DFD8;
+  --surface:#FFFFFF;
+  --bg:#F5F3EE;
+  --warm:#EDE9E1;
+  --warm2:#E4DFD5;
+  --gold:#9C7A38;
+  --gold-lt:#F7F1E4;
+  --gold-bd:#D9C584;
+  --green:#1E5C3A;
+  --green-lt:#E3F0EA;
+  --blue:#1A4877;
+  --blue-lt:#E5EFF9;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+}
+
+/* ─── NAV ──────────────────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:80;
+  background:rgba(245,243,238,.93);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--rule);
+  padding:13px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.logo b{color:var(--gold);font-weight:700}
+.toggle-pill{
+  display:flex;background:var(--warm2);border-radius:9px;padding:3px;gap:2px;
+}
+.toggle-pill button{
+  padding:5px 14px;border-radius:7px;border:none;cursor:pointer;
+  font-family:var(--sans);font-size:11px;font-weight:500;transition:all .15s;
+}
+.toggle-pill button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.09)}
+.toggle-pill button:not(.on){background:transparent;color:var(--sub)}
+
+/* ─── HERO ─────────────────────────────────────────────────── */
+.hero{background:var(--surface);border-bottom:1px solid var(--rule)}
+.hero-img{
+  width:100%;height:220px;
+  background:linear-gradient(160deg,#7A9E7C 0%,#4E7A52 40%,#3A6040 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+.hero-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.48) 0%,rgba(0,0,0,0) 55%);
+}
+.hero-img-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:.4;
+}
+.hero-meta-bar{
+  position:relative;z-index:2;
+  padding:0 20px 18px;
+  display:flex;align-items:center;gap:10px;
+  width:100%;
+}
+.meta-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.7);flex-shrink:0}
+.meta-txt{font-size:11px;color:rgba(255,255,255,.88);font-weight:500}
+
+.hero-content{padding:20px 20px 22px}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--gold-lt);color:var(--gold);
+  border:1px solid var(--gold-bd);border-radius:20px;
+  padding:4px 12px;font-size:10px;font-weight:600;letter-spacing:.3px;
+  margin-bottom:12px;
+}
+.hero-title{
+  font-family:var(--serif);font-size:26px;font-weight:700;
+  color:var(--ink);line-height:1.18;margin-bottom:14px;
+}
+.hero-info{display:flex;flex-wrap:wrap;gap:14px}
+.info-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--sub)}
+
+/* ─── SECTIONS ─────────────────────────────────────────────── */
+.body-pad{padding:12px 16px 0}
+
+.card{
+  background:var(--surface);border-radius:18px;
+  border:1px solid var(--rule);
+  padding:20px 18px;margin-bottom:10px;
+}
+
+/* snapshot */
+.snap-row{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-bottom:18px}
+.snap-cell .label{font-size:10px;color:var(--hint);font-weight:500;margin-bottom:3px;text-transform:uppercase;letter-spacing:.6px}
+.snap-amount{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--gold)}
+.snap-val{font-size:13px;font-weight:500;color:var(--ink);line-height:1.4}
+.hr{height:1px;background:var(--rule);margin:0 0 16px}
+.sec-lbl{font-size:10px;font-weight:600;color:var(--hint);letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--warm);border-radius:7px;padding:5px 11px;font-size:11px;font-weight:500;color:var(--body)}
+
+/* section title */
+.s-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.s-body{font-size:13.5px;color:var(--body);line-height:1.7}
+
+/* scope */
+.scope-list{display:flex;flex-direction:column;gap:11px}
+.scope-item{display:flex;align-items:flex-start;gap:10px}
+.check-box{
+  width:22px;height:22px;border-radius:7px;background:var(--green-lt);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:.5px;
+}
+.scope-text{font-size:13px;color:var(--body);line-height:1.6}
+
+/* gallery */
+.gal-title{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:16px}
+.gal-lbl{font-size:10px;font-weight:600;color:var(--hint);letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.gal-tile{
+  border-radius:11px;aspect-ratio:4/3;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.gal-tile-lbl{font-size:9px;color:rgba(255,255,255,.78);font-weight:500;text-align:center;padding:0 4px}
+
+/* contractor */
+.ctr-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.ctr-left{display:flex;align-items:center;gap:11px}
+.avatar{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:13px;font-weight:700;
+  flex-shrink:0;letter-spacing:.5px;
+}
+.ctr-name{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.ctr-loc{font-size:11px;color:var(--sub)}
+.verified{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--green-lt);color:var(--green);border-radius:20px;
+  padding:4px 10px;font-size:10px;font-weight:600;
+}
+.ctr-desc{font-size:13px;color:var(--sub);line-height:1.58;margin-bottom:16px}
+.ctr-note{font-size:12px;color:var(--hint);margin-bottom:14px}
+.ctr-btns{display:flex;gap:8px}
+.btn-contact{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:11px 8px;border-radius:11px;font-size:12px;font-weight:600;
+  text-decoration:none;cursor:pointer;border:none;transition:opacity .15s;
+}
+.btn-contact:hover{opacity:.82}
+.btn-email{background:var(--blue-lt);color:var(--blue)}
+.btn-call{background:var(--green-lt);color:var(--green)}
+
+/* ─── CTA SECTION ──────────────────────────────────────────── */
+.cta-wrap{
+  background:var(--gold-lt);border:1px solid var(--gold-bd);
+  border-radius:20px;padding:24px 20px 22px;margin-bottom:0;
+}
+.cta-title{
+  font-family:var(--serif);font-size:23px;font-weight:700;
+  color:var(--ink);margin-bottom:7px;
+}
+.cta-sub{font-size:13px;color:var(--body);line-height:1.62;margin-bottom:22px}
+.btn-primary{
+  width:100%;padding:16px 18px;
+  background:var(--ink);color:#FFF;
+  border-radius:14px;font-size:14px;font-weight:600;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-bottom:8px;transition:opacity .15s;
+}
+.btn-primary:hover{opacity:.86}
+.cta-rec{font-size:11px;color:var(--gold);text-align:center;margin-bottom:16px;font-weight:500}
+.cta-sec-row{display:flex;gap:8px}
+.btn-sec{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:12px 8px;
+  background:rgba(255,255,255,.6);border:1px solid var(--gold-bd);
+  border-radius:11px;font-size:12px;font-weight:600;color:#7A5A28;
+  text-decoration:none;cursor:pointer;transition:background .15s;
+}
+.btn-sec:hover{background:rgba(255,255,255,.85)}
+
+/* ─── FOOTER ───────────────────────────────────────────────── */
+.footer{
+  border-top:1px solid var(--rule);
+  padding:24px 20px 52px;
+  text-align:center;
+}
+.footer-logo{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.footer-logo b{color:var(--gold)}
+.footer-tag{font-size:12px;color:var(--sub);margin-bottom:6px}
+.footer-powered{font-size:10px;color:var(--hint)}
+
+/* ─── MODAL ────────────────────────────────────────────────── */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.48);align-items:flex-end;justify-content:center;
+}
+.overlay.open{display:flex}
+.sheet{
+  background:var(--bg);border-radius:24px 24px 0 0;
+  width:100%;max-width:393px;max-height:93dvh;
+  overflow-y:auto;padding-bottom:48px;
+  animation:sheetUp .3s cubic-bezier(.32,.72,0,1);
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-pill{display:flex;justify-content:center;padding:13px 0 6px}
+.sheet-pill i{width:36px;height:4px;border-radius:2px;background:var(--warm2);display:block}
+.sheet-inner{padding:4px 20px 0}
+
+/* form */
+.sh-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.sh-title-wrap .greet{font-size:19px;margin-bottom:3px}
+.sh-title-wrap h2{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink);line-height:1.25}
+.sh-title-wrap .sh-sub{font-size:12px;color:var(--sub);margin-top:5px}
+.sh-title-wrap .sh-sub strong{color:var(--body);font-weight:600}
+.close-x{
+  width:32px;height:32px;border-radius:50%;background:var(--warm);
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.notice{background:var(--warm);border-radius:11px;padding:11px 14px;margin-bottom:16px}
+.notice p{font-size:12px;color:var(--sub);line-height:1.55}
+.fdiv{height:1px;background:var(--rule);margin-bottom:16px}
+.f-group{margin-bottom:16px}
+.f-lbl{display:block;font-size:10px;font-weight:600;color:var(--hint);letter-spacing:.7px;text-transform:uppercase;margin-bottom:7px}
+.f-input{
+  width:100%;padding:12px 14px;border-radius:11px;
+  border:1.5px solid var(--rule);
+  font-family:var(--sans);font-size:14px;color:var(--ink);
+  background:var(--warm);outline:none;transition:border-color .15s;
+}
+.f-input:focus{border-color:#C2B88A}
+.f-ta{
+  width:100%;padding:12px 14px;border-radius:11px;
+  border:1.5px solid var(--rule);
+  font-family:var(--sans);font-size:14px;color:var(--ink);
+  background:var(--warm);outline:none;resize:none;min-height:90px;
+  line-height:1.6;transition:border-color .15s;
+}
+.f-ta:focus{border-color:#C2B88A}
+.err-msg{font-size:11px;color:#B83030;margin-top:4px;display:none}
+
+.qchips,.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.qchip,.tchip{
+  padding:6px 12px;border-radius:20px;
+  font-size:12px;font-weight:500;
+  background:var(--surface);color:var(--body);
+  border:1.5px solid var(--rule);cursor:pointer;transition:all .12s;
+}
+.qchip.on,.tchip.on{background:var(--ink);color:#FFF;border-color:var(--ink)}
+
+.reply-btns{display:flex;gap:7px;margin-bottom:6px}
+.rbtn{
+  flex:1;padding:10px 5px;border-radius:11px;text-align:center;
+  font-size:12px;font-weight:500;
+  background:var(--surface);color:var(--body);
+  border:1.5px solid var(--rule);cursor:pointer;transition:all .12s;line-height:1.3;
+}
+.rbtn.on{background:var(--ink);color:#FFF;border-color:var(--ink)}
+.rbtn.urgent-hi:not(.on){border-color:#B83030;color:#B83030}
+.reply-note{font-size:11px;color:var(--sub);margin-bottom:14px}
+
+.urgent-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:22px;cursor:pointer}
+.cbox{
+  width:19px;height:19px;border-radius:5px;flex-shrink:0;margin-top:1px;
+  border:1.5px solid var(--rule);background:var(--surface);
+  display:flex;align-items:center;justify-content:center;transition:all .12s;
+}
+.cbox.on{background:var(--ink);border-color:var(--ink)}
+.urgent-txt{font-size:13px;color:var(--body);line-height:1.5;user-select:none}
+
+.btn-send{
+  width:100%;padding:15px 16px;background:var(--ink);color:#FFF;
+  border-radius:13px;font-size:14px;font-weight:600;
+  border:none;cursor:pointer;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.send-note{font-size:11px;color:var(--sub);text-align:center;line-height:1.6}
+
+/* success */
+.success{display:none;padding:38px 22px;text-align:center}
+.success.show{display:block}
+.success-ico{
+  width:62px;height:62px;border-radius:50%;background:var(--green-lt);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 22px;
+}
+.success-ttl{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.success-msg{font-size:14px;color:var(--body);line-height:1.65;max-width:280px;margin:0 auto 6px}
+.success-note{font-size:13px;color:var(--sub);max-width:260px;margin:0 auto 26px;line-height:1.55}
+.success-mini-card{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:15px 16px;max-width:300px;margin:0 auto 26px;text-align:left;
+}
+.smc-row{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.smc-btns{display:flex;gap:7px}
+.btn-done{padding:13px 36px;background:var(--ink);color:#FFF;border-radius:12px;font-size:14px;font-weight:600;border:none;cursor:pointer}
+
+/* ─── Responsive: on wide screens show phone outline ──────── */
+@media(min-width:480px){
+  body{padding:40px 0;background:#DDDBD4;align-items:flex-start}
+  .phone{border-radius:48px;box-shadow:0 24px 80px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08);min-height:unset}
+  .overlay{align-items:center}
+  .sheet{border-radius:24px;max-height:86vh;margin-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+
+  <!-- ────────────── 1. NAV ──────────────────────────────── -->
+  <nav class="nav">
+    <div class="logo">Link<b>Up</b></div>
+    <div class="toggle-pill">
+      <button class="on" onclick="switchTab(this)">Outdoor</button>
+      <button onclick="switchTab(this)">Interior</button>
+    </div>
+  </nav>
+
+  <!-- ────────────── 2. HERO ────────────────────────────── -->
+  <section class="hero">
+    <!-- hero image -->
+    <div class="hero-img">
+      <div class="hero-img-overlay"></div>
+      <!-- placeholder artwork -->
+      <div class="hero-img-placeholder">
+        <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+          <rect width="54" height="54" rx="10" fill="rgba(255,255,255,.12)"/>
+          <circle cx="19" cy="19" r="7" fill="rgba(255,255,255,.45)"/>
+          <path d="M4 44L19 26l10 13 8-11L50 44H4Z" fill="rgba(255,255,255,.4)"/>
+        </svg>
+        <span style="color:rgba(255,255,255,.5);font-size:11px;font-weight:500">Project photo</span>
+      </div>
+      <!-- meta overlay at bottom of image -->
+      <div class="hero-meta-bar">
+        <span class="meta-txt">📍 Markham, ON</span>
+        <div class="meta-dot"></div>
+        <span class="meta-txt">Completed March 2026</span>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="badge">
+        <svg width="7" height="7" viewBox="0 0 7 7"><circle cx="3.5" cy="3.5" r="3.5" fill="#9C7A38"/></svg>
+        Outdoor Renovation
+      </div>
+      <h1 class="hero-title">Full Outdoor Renovation in Markham, ON</h1>
+      <div class="hero-info">
+        <div class="info-item">
+          <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+            <path d="M5 0C2.79 0 1 1.79 1 4c0 2.83 4 8 4 8s4-5.17 4-8C9 1.79 7.21 0 5 0zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z" fill="#6B6B72"/>
+          </svg>
+          Markham, ON
+        </div>
+        <div class="info-item">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <rect x="1" y="2" width="10" height="9" rx="1.5" stroke="#6B6B72" stroke-width="1.1" fill="none"/>
+            <path d="M1 5h10M4 1v2M8 1v2" stroke="#6B6B72" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          Completed March 2026
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────── BODY ────────────────────────────────── -->
+  <div class="body-pad">
+
+    <!-- 3. SNAPSHOT ───────────────────────────────────────── -->
+    <div class="card">
+      <div class="snap-row">
+        <div class="snap-cell">
+          <div class="label">Budget range</div>
+          <div class="snap-amount">$25K–$40K</div>
+        </div>
+        <div class="snap-cell">
+          <div class="label">Project type</div>
+          <div class="snap-val">Full Outdoor Renovation</div>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <div class="sec-lbl">Key features</div>
+      <div class="tags">
+        <span class="tag">Interlock driveway</span>
+        <span class="tag">Backyard patio</span>
+        <span class="tag">Pressure-treated deck</span>
+        <span class="tag">Wood privacy fence</span>
+      </div>
+    </div>
+
+    <!-- 4. OVERVIEW ────────────────────────────────────────── -->
+    <div class="card">
+      <div class="s-title">Project Overview</div>
+      <p class="s-body">
+        This full outdoor renovation transformed an underused yard in Markham into a functional, year-round living space. A new interlock driveway and front walkway improved curb appeal from day one, while the backyard received a stone patio, pressure-treated deck, and complete wood privacy fence — giving the homeowners a clean, private space they can actually use.
+      </p>
+    </div>
+
+    <!-- 5. SCOPE ─────────────────────────────────────────────  -->
+    <div class="card">
+      <div class="s-title">Scope of Work</div>
+      <div class="scope-list">
+        <div class="scope-item">
+          <div class="check-box">
+            <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
+              <path d="M1 4.5L4 7.5L10 1" stroke="#1E5C3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="scope-text">Installed interlock driveway and front walkway</span>
+        </div>
+        <div class="scope-item">
+          <div class="check-box">
+            <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
+              <path d="M1 4.5L4 7.5L10 1" stroke="#1E5C3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="scope-text">Built backyard patio</span>
+        </div>
+        <div class="scope-item">
+          <div class="check-box">
+            <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
+              <path d="M1 4.5L4 7.5L10 1" stroke="#1E5C3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="scope-text">Constructed pressure-treated wood deck</span>
+        </div>
+        <div class="scope-item">
+          <div class="check-box">
+            <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
+              <path d="M1 4.5L4 7.5L10 1" stroke="#1E5C3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="scope-text">Installed wood privacy fence</span>
+        </div>
+        <div class="scope-item">
+          <div class="check-box">
+            <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
+              <path d="M1 4.5L4 7.5L10 1" stroke="#1E5C3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="scope-text">Site preparation and final cleanup</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. GALLERY ──────────────────────────────────────────── -->
+    <div class="card">
+      <div class="gal-title">Before &amp; After</div>
+
+      <div class="gal-lbl">Before</div>
+      <div class="gal-grid" style="margin-bottom:16px">
+        <div class="gal-tile" style="background:linear-gradient(135deg,#C8B498,#B09878)">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="rgba(255,255,255,.15)"/><circle cx="7.5" cy="7.5" r="2" fill="rgba(255,255,255,.6)"/><path d="M2 16L7 10l4 5 3-4L18 16H2Z" fill="rgba(255,255,255,.55)"/></svg>
+          <span class="gal-tile-lbl">Driveway</span>
+        </div>
+        <div class="gal-tile" style="background:linear-gradient(135deg,#BCA888,#A89070)">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="rgba(255,255,255,.15)"/><circle cx="7.5" cy="7.5" r="2" fill="rgba(255,255,255,.6)"/><path d="M2 16L7 10l4 5 3-4L18 16H2Z" fill="rgba(255,255,255,.55)"/></svg>
+          <span class="gal-tile-lbl">Backyard</span>
+        </div>
+        <div class="gal-tile" style="background:linear-gradient(135deg,#C2A882,#AA9068)">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="rgba(255,255,255,.15)"/><circle cx="7.5" cy="7.5" r="2" fill="rgba(255,255,255,.6)"/><path d="M2 16L7 10l4 5 3-4L18 16H2Z" fill="rgba(255,255,255,.55)"/></svg>
+          <span class="gal-tile-lbl">Side yard</span>
+        </div>
+      </div>
+
+      <div class="gal-lbl">After</div>
+      <div class="gal-grid">
+        <div class="gal-tile" style="background:linear-gradient(135deg,#6A9870,#4E7852)">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="rgba(255,255,255,.15)"/><circle cx="7.5" cy="7.5" r="2" fill="rgba(255,255,255,.6)"/><path d="M2 16L7 10l4 5 3-4L18 16H2Z" fill="rgba(255,255,255,.55)"/></svg>
+          <span class="gal-tile-lbl">Interlock</span>
+        </div>
+        <div class="gal-tile" style="background:linear-gradient(135deg,#7EAA84,#5C8862)">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="rgba(255,255,255,.15)"/><circle cx="7.5" cy="7.5" r="2" fill="rgba(255,255,255,.6)"/><path d="M2 16L7 10l4 5 3-4L18 16H2Z" fill="rgba(255,255,255,.55)"/></svg>
+          <span class="gal-tile-lbl">Deck &amp; patio</span>
+        </div>
+        <div class="gal-tile" style="background:linear-gradient(135deg,#5C8060,#426044)">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="rgba(255,255,255,.15)"/><circle cx="7.5" cy="7.5" r="2" fill="rgba(255,255,255,.6)"/><path d="M2 16L7 10l4 5 3-4L18 16H2Z" fill="rgba(255,255,255,.55)"/></svg>
+          <span class="gal-tile-lbl">Privacy fence</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. CONTRACTOR ───────────────────────────────────────── -->
+    <div class="card">
+      <div class="ctr-top">
+        <div class="ctr-left">
+          <div class="avatar" style="background:#D2EDD6;color:#1A5232">AO</div>
+          <div>
+            <div class="ctr-name">Apex Outdoor Build</div>
+            <div class="ctr-loc">Markham, ON</div>
+          </div>
+        </div>
+        <span class="verified">
+          <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+            <path d="M5 0l1.18 3.35H9.51L6.77 5.42l1.07 3.27L5 6.62l-2.84 2.07L3.23 5.42.49 3.35H3.82L5 0Z" fill="#1E5C3A"/>
+          </svg>
+          Verified
+        </span>
+      </div>
+
+      <p class="ctr-desc">Specializing in outdoor renovation, hardscape, decks, and fencing across the GTA. 9 years of completed residential projects.</p>
+
+      <p class="ctr-note">Contact this contractor for a similar project</p>
+
+      <div class="ctr-btns">
+        <a href="mailto:quotes@apexoutdoor.ca" class="btn-contact btn-email">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <rect x="1" y="2.5" width="10" height="7" rx="1.5" stroke="#1A4877" stroke-width="1.15" fill="none"/>
+            <path d="M1 4l5 3.5L11 4" stroke="#1A4877" stroke-width="1.15" stroke-linecap="round"/>
+          </svg>
+          Email Contractor
+        </a>
+        <a href="tel:+19055550192" class="btn-contact btn-call">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M10.5 8.5l-2-2a.75.75 0 0 0-1.05 0l-.7.7a5.62 5.62 0 0 1-2.45-2.45l.7-.7a.75.75 0 0 0 0-1.05l-2-2A.75.75 0 0 0 2 1.5 9.5 9.5 0 0 0 10.5 10a.75.75 0 0 0 0-1.5Z" fill="#1E5C3A"/>
+          </svg>
+          Call Contractor
+        </a>
+      </div>
+    </div>
+
+    <!-- 8. CTA ──────────────────────────────────────────────── -->
+    <div class="cta-wrap card" style="margin-bottom:12px">
+      <p class="cta-title">Planning something similar?</p>
+      <p class="cta-sub">Get in touch with the contractor who completed this project.</p>
+
+      <button class="btn-primary" onclick="openSheet()">
+        <svg width="15" height="15" viewBox="0 0 14 14" fill="none">
+          <path d="M12 1H2C1.45 1 1 1.45 1 2v8c0 .55.45 1 1 1h2v2l3-2h5c.55 0 1-.45 1-1V2c0-.55-.45-1-1-1Z" stroke="white" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+          <path d="M4 5h6M4 7.5h4" stroke="white" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>
+        Request a Message from Apex Outdoor Build
+      </button>
+      <p class="cta-rec">Recommended — no pressure, reply when ready</p>
+
+      <div class="cta-sec-row">
+        <a href="mailto:quotes@apexoutdoor.ca" class="btn-sec">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <rect x="1" y="2.5" width="10" height="7" rx="1.5" stroke="#7A5A28" stroke-width="1.1" fill="none"/>
+            <path d="M1 4l5 3.5L11 4" stroke="#7A5A28" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          Email
+        </a>
+        <a href="tel:+19055550192" class="btn-sec">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M10.5 8.5l-2-2a.75.75 0 0 0-1.05 0l-.7.7a5.62 5.62 0 0 1-2.45-2.45l.7-.7a.75.75 0 0 0 0-1.05l-2-2A.75.75 0 0 0 2 1.5 9.5 9.5 0 0 0 10.5 10a.75.75 0 0 0 0-1.5Z" fill="#7A5A28"/>
+          </svg>
+          Call
+        </a>
+      </div>
+    </div>
+
+    <!-- 9. FOOTER ───────────────────────────────────────────── -->
+    <div class="footer">
+      <div class="footer-logo">Link<b>Up</b></div>
+      <p class="footer-tag">Turning real projects into future opportunities.</p>
+      <p class="footer-powered">Powered by LinkUp</p>
+    </div>
+
+  </div><!-- /body-pad -->
+</div><!-- /phone -->
+
+
+<!-- ────────────── MESSAGE SHEET ──────────────────────────── -->
+<div class="overlay" id="overlay" onclick="handleBgClick(event)">
+  <div class="sheet" id="sheet">
+
+    <div class="sheet-pill"><i></i></div>
+
+    <!-- SUCCESS -->
+    <div class="success" id="success">
+      <div class="success-ico">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M5 14L11 20L23 8" stroke="#1E5C3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="success-ttl">Request Sent</p>
+      <p class="success-msg">Your message has been sent to <strong>Apex Outdoor Build</strong>.</p>
+      <p class="success-note">They will review your details and reply when available.</p>
+      <div class="success-mini-card">
+        <div class="smc-row">
+          <div class="avatar" style="background:#D2EDD6;color:#1A5232;width:38px;height:38px;font-size:11px;flex-shrink:0">AO</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--ink)">Apex Outdoor Build</div>
+            <div style="font-size:11px;color:var(--sub)">Markham, ON</div>
+          </div>
+        </div>
+        <div class="smc-btns">
+          <a href="tel:+19055550192" class="btn-contact btn-call" style="font-size:11px;padding:9px">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M10.5 8.5l-2-2a.75.75 0 0 0-1.05 0l-.7.7a5.62 5.62 0 0 1-2.45-2.45l.7-.7a.75.75 0 0 0 0-1.05l-2-2A.75.75 0 0 0 2 1.5 9.5 9.5 0 0 0 10.5 10a.75.75 0 0 0 0-1.5Z" fill="#1E5C3A"/></svg>
+            Call
+          </a>
+          <a href="mailto:quotes@apexoutdoor.ca" class="btn-contact btn-email" style="font-size:11px;padding:9px">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="1" y="2.5" width="10" height="7" rx="1.5" stroke="#1A4877" stroke-width="1.15" fill="none"/><path d="M1 4l5 3.5L11 4" stroke="#1A4877" stroke-width="1.15" stroke-linecap="round"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
+      <button class="btn-done" onclick="closeSheet()">Done</button>
+    </div>
+
+    <!-- FORM -->
+    <div class="sheet-inner" id="form">
+
+      <div class="sh-header">
+        <div class="sh-title-wrap">
+          <p class="greet">Hi 👋</p>
+          <h2>Tell us about your project.</h2>
+          <p class="sh-sub"><strong>Apex Outdoor Build</strong> will reply when available.</p>
+        </div>
+        <button class="close-x" onclick="closeSheet()">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+            <path d="M1 1L10 10M10 1L1 10" stroke="#38383C" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="notice">
+        <p>No calls unless you request it.</p>
+        <p style="margin-top:3px">Most contractors reply within a few hours.</p>
+      </div>
+
+      <div class="fdiv"></div>
+
+      <!-- Quick start -->
+      <div class="f-group">
+        <span class="f-lbl">Quick start</span>
+        <div class="qchips" id="qchips">
+          <button class="qchip" onclick="pickQuick(this,'Hi, I\'m interested in something similar to this project.')">Interested in something similar</button>
+          <button class="qchip on" onclick="pickQuick(this,'Hi, I\'m looking to get an estimate for a similar project.')">Looking for an estimate</button>
+          <button class="qchip" onclick="pickQuick(this,'Hi, I\'m not sure what I need yet — can you help me decide?')">Need help deciding</button>
+          <button class="qchip" onclick="pickQuick(this,'Hi, I\'m just exploring options at this stage.')">Just exploring</button>
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div class="f-group">
+        <span class="f-lbl">Your message</span>
+        <textarea class="f-ta" id="ta" placeholder="Hi, I'm looking to get an estimate for a similar project.">Hi, I'm looking to get an estimate for a similar project.</textarea>
+        <p class="err-msg" id="taErr">Please write a short message</p>
+      </div>
+
+      <!-- Planning -->
+      <div class="f-group">
+        <span class="f-lbl">What are you planning? <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></span>
+        <div class="tchips" id="tchips">
+          <button class="tchip" onclick="this.classList.toggle('on')">Interlock</button>
+          <button class="tchip" onclick="this.classList.toggle('on')">Deck</button>
+          <button class="tchip" onclick="this.classList.toggle('on')">Fence</button>
+          <button class="tchip" onclick="this.classList.toggle('on')">Patio</button>
+          <button class="tchip" onclick="this.classList.toggle('on')">Landscaping</button>
+          <button class="tchip" onclick="toggleOther(this)">Other</button>
+        </div>
+        <input type="text" class="f-input" id="otherIn" placeholder="Tell us what you have in mind" style="display:none;margin-top:8px">
+      </div>
+
+      <!-- Area -->
+      <div class="f-group">
+        <span class="f-lbl">Your area <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></span>
+        <input type="text" class="f-input" placeholder="Postal code or neighbourhood">
+      </div>
+
+      <!-- Reply method -->
+      <div class="f-group" style="margin-bottom:0">
+        <span class="f-lbl">How should we reply?</span>
+        <div class="reply-btns" id="rbtns">
+          <button class="rbtn on" data-r="sms" onclick="toggleReply(this)">Text (SMS)</button>
+          <button class="rbtn" data-r="email" onclick="toggleReply(this)">Email</button>
+          <button class="rbtn" data-r="phone" id="phonebtn" onclick="toggleReply(this)">Phone call</button>
+        </div>
+        <p class="reply-note">We'll follow your preferred way to reply</p>
+      </div>
+
+      <!-- Phone field -->
+      <div class="f-group" id="pField">
+        <span class="f-lbl">Your phone number</span>
+        <input type="tel" class="f-input" id="pIn" placeholder="(416) 555-0000">
+        <p class="err-msg" id="pErr">Phone number is required</p>
+      </div>
+
+      <!-- Email field -->
+      <div class="f-group" id="eField" style="display:none">
+        <span class="f-lbl">Your email address</span>
+        <input type="email" class="f-input" id="eIn" placeholder="you@email.com">
+        <p class="err-msg" id="eErr">Email address is required</p>
+      </div>
+
+      <!-- Urgent -->
+      <div class="urgent-row" onclick="toggleUrgent()">
+        <div class="cbox" id="cbox"></div>
+        <p class="urgent-txt">This is urgent — please call me as soon as possible</p>
+      </div>
+
+      <!-- Submit -->
+      <button class="btn-send" onclick="doSubmit()">
+        <svg width="15" height="15" viewBox="0 0 14 14" fill="none">
+          <path d="M12 1H2C1.45 1 1 1.45 1 2v8c0 .55.45 1 1 1h2v2l3-2h5c.55 0 1-.45 1-1V2c0-.55-.45-1-1-1Z" stroke="white" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+          <path d="M4 5h6M4 7.5h4" stroke="white" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>
+        Request a Message from Apex Outdoor Build
+      </button>
+      <p class="send-note">Your request goes directly to the contractor. No middlemen, no spam.</p>
+
+    </div><!-- /form -->
+  </div><!-- /sheet -->
+</div><!-- /overlay -->
+
+
+<script>
+// tab switch
+function switchTab(b){
+  document.querySelectorAll('.toggle-pill button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+}
+
+// sheet
+function openSheet(){
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+  document.getElementById('success').classList.remove('show');
+  document.getElementById('form').style.display='block';
+  document.getElementById('sheet').scrollTop=0;
+}
+function handleBgClick(e){if(e.target===document.getElementById('overlay'))closeSheet();}
+
+// quick fill — single select
+function pickQuick(b,txt){
+  document.querySelectorAll('.qchip').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('ta').value=txt;
+  document.getElementById('taErr').style.display='none';
+}
+
+// other chip
+function toggleOther(b){
+  b.classList.toggle('on');
+  document.getElementById('otherIn').style.display=b.classList.contains('on')?'block':'none';
+}
+
+// reply — multi, keep ≥1
+var replyState={sms:true,email:false,phone:false};
+var urgentOn=false;
+
+function toggleReply(b){
+  var r=b.dataset.r;
+  var active=Object.values(replyState).filter(Boolean).length;
+  if(replyState[r]&&active===1)return;
+  replyState[r]=!replyState[r];
+  b.classList.toggle('on',replyState[r]);
+  syncFields();
+}
+
+function toggleUrgent(){
+  urgentOn=!urgentOn;
+  document.getElementById('cbox').classList.toggle('on',urgentOn);
+  if(urgentOn&&!replyState.phone){
+    replyState.phone=true;
+    document.querySelector('[data-r="phone"]').classList.add('on');
+  }
+  syncFields();
+}
+
+function syncFields(){
+  var np=replyState.sms||replyState.phone||urgentOn;
+  var ne=replyState.email;
+  document.getElementById('pField').style.display=np?'block':'none';
+  document.getElementById('eField').style.display=ne?'block':'none';
+  var pb=document.getElementById('phonebtn');
+  pb.classList.toggle('urgent-hi',urgentOn&&!replyState.phone);
+}
+
+// submit
+function doSubmit(){
+  var ok=true;
+  if(!document.getElementById('ta').value.trim()){
+    document.getElementById('taErr').style.display='block';ok=false;
+  }else document.getElementById('taErr').style.display='none';
+
+  var np=replyState.sms||replyState.phone||urgentOn;
+  if(np&&!document.getElementById('pIn').value.trim()){
+    document.getElementById('pErr').style.display='block';ok=false;
+  }else document.getElementById('pErr').style.display='none';
+
+  if(replyState.email&&!document.getElementById('eIn').value.trim()){
+    document.getElementById('eErr').style.display='block';ok=false;
+  }else document.getElementById('eErr').style.display='none';
+
+  if(!ok)return;
+  document.getElementById('form').style.display='none';
+  document.getElementById('success').classList.add('show');
+  document.getElementById('sheet').scrollTop=0;
+}
+
+syncFields();
+</script>
+</body>
+</html>

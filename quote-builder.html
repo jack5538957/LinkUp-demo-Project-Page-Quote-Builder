@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkUp Quote Builder — Dev Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* =================== RESET & BASE =================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: #EDECE8;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+  gap: 24px;
+  overflow-x: hidden;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, textarea, select { font-family: inherit; }
+
+/* =================== LAYOUT =================== */
+.app-shell {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  max-width: 1280px;
+}
+
+/* =================== DEVICE FRAME =================== */
+.device-wrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.device-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #999;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.device-frame {
+  width: 390px;
+  height: 820px;
+  background: #fff;
+  border-radius: 44px;
+  box-shadow:
+    0 0 0 10px #1a1a1a,
+    0 0 0 12px #333,
+    0 40px 80px rgba(0,0,0,0.3);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.device-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 34px;
+  background: #1a1a1a;
+  border-radius: 0 0 22px 22px;
+  z-index: 100;
+}
+.device-screen {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #FAFAF8;
+  position: relative;
+  padding-top: 44px; /* status bar height */
+}
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  z-index: 50;
+  font-size: 12px;
+  font-weight: 600;
+  color: #111;
+  background: transparent;
+}
+.status-time { font-size: 15px; font-weight: 600; }
+.status-icons { display: flex; gap: 5px; align-items: center; font-size: 11px; }
+
+/* =================== SCREENS =================== */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #FAFAF8;
+  animation: slideIn 0.2s ease-out;
+}
+@keyframes slideIn {
+  from { transform: translateX(20px); opacity: 0.6; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.screen-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.screen-scroll::-webkit-scrollbar { display: none; }
+
+/* =================== NAV BAR =================== */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px 10px;
+  background: rgba(250,250,248,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  min-height: 48px;
+  flex-shrink: 0;
+  position: relative;
+}
+.nav-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  white-space: nowrap;
+}
+.nav-subtitle {
+  font-size: 11px;
+  font-weight: 400;
+  color: #999;
+  display: block;
+  text-align: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  top: 30px;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #2563EB;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 4px 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+.back-btn svg { width: 8px; height: 14px; }
+.nav-action {
+  margin-left: auto;
+  color: #2563EB;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 1;
+}
+
+/* =================== QUOTE LIST HEADER =================== */
+.list-header {
+  padding: 20px 20px 12px;
+  background: #FAFAF8;
+}
+.list-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.app-logo {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 26px;
+  color: #111;
+  letter-spacing: -0.3px;
+}
+.app-logo span { color: #2563EB; }
+.header-tagline {
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+}
+
+/* =================== TYPOGRAPHY =================== */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #999;
+  padding: 16px 20px 8px;
+}
+.page-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111;
+  padding: 12px 20px 4px;
+  letter-spacing: -0.3px;
+}
+.page-subtitle {
+  font-size: 13px;
+  color: #888;
+  padding: 0 20px 16px;
+}
+
+/* =================== BUTTONS =================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.12s ease;
+  cursor: pointer;
+}
+.btn-primary {
+  background: #2563EB;
+  color: #fff;
+}
+.btn-primary:hover { background: #1D4ED8; }
+.btn-primary:active { transform: scale(0.97); }
+.btn-primary:disabled {
+  background: #CBD5E1;
+  color: #94A3B8;
+  cursor: default;
+}
+.btn-secondary {
+  background: #F1F0EC;
+  color: #333;
+}
+.btn-secondary:hover { background: #E5E4E0; }
+.btn-ghost {
+  background: transparent;
+  color: #2563EB;
+}
+.btn-ghost:hover { background: #EFF6FF; }
+.btn-danger {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+.btn-danger:hover { background: #FEE2E2; }
+.btn-full { width: 100%; }
+.btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =================== BOTTOM ACTION BAR =================== */
+.bottom-bar {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  background: rgba(250,250,248,0.97);
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bottom-bar-row { display: flex; gap: 8px; }
+
+/* =================== CARDS =================== */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.07);
+  overflow: hidden;
+}
+.card-padded { padding: 14px 16px; }
+.card + .card { margin-top: 8px; }
+
+/* Quote list card */
+.quote-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.07);
+  padding: 14px 16px;
+  margin: 0 16px 10px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.quote-card:hover { border-color: #93C5FD; background: #FAFEFF; }
+.quote-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.quote-client { font-size: 15px; font-weight: 600; color: #111; }
+.quote-total { font-size: 15px; font-weight: 600; color: #2563EB; }
+.quote-meta { font-size: 12px; color: #888; }
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.status-draft { background: #F1F5F9; color: #64748B; }
+.status-sent { background: #EFF6FF; color: #2563EB; }
+.status-accepted { background: #F0FDF4; color: #16A34A; }
+
+/* Work item card */
+.work-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.07);
+  margin: 0 16px 10px;
+  overflow: hidden;
+}
+.work-card-body {
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.work-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #EFF6FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.work-card-info { flex: 1; min-width: 0; }
+.work-card-type { font-size: 11px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: 0.05em; }
+.work-card-desc { font-size: 14px; font-weight: 500; color: #111; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.work-card-detail { font-size: 12px; color: #999; margin-top: 2px; }
+.work-card-total { font-size: 15px; font-weight: 600; color: #111; white-space: nowrap; }
+.work-card-actions {
+  border-top: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+}
+.work-card-action {
+  flex: 1;
+  padding: 9px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.work-card-action:hover { background: #F8F8F6; }
+.work-card-action.edit { color: #2563EB; border-right: 1px solid rgba(0,0,0,0.06); }
+.work-card-action.delete { color: #EF4444; }
+
+/* Location card */
+.location-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.07);
+  margin: 0 16px 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.location-card:hover { border-color: #93C5FD; }
+.location-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.location-name { font-size: 15px; font-weight: 600; color: #111; }
+.location-total { font-size: 15px; font-weight: 600; color: #2563EB; }
+.location-meta { font-size: 12px; color: #888; }
+.location-arrow { color: #C0BDB8; font-size: 14px; }
+
+/* =================== FORM ELEMENTS =================== */
+.form-section {
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+.form-group {
+  margin-bottom: 14px;
+}
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.form-label .required { color: #EF4444; margin-left: 2px; }
+.form-hint { font-size: 11px; color: #AAA; margin-top: 4px; }
+.form-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1.5px solid #E5E4E0;
+  font-size: 15px;
+  color: #111;
+  background: #fff;
+  transition: border-color 0.15s;
+  outline: none;
+  appearance: none;
+}
+.form-input:focus { border-color: #2563EB; }
+.form-input.has-value { border-color: #BFDBFE; }
+.form-input::placeholder { color: #BDB; }
+.input-row { display: flex; gap: 10px; }
+.input-row .form-group { flex: 1; margin-bottom: 0; }
+
+/* Computed display */
+.computed-display {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1.5px dashed #E5E4E0;
+  font-size: 15px;
+  color: #888;
+  background: #F9F9F7;
+  font-style: italic;
+}
+
+/* =================== SEGMENTED CONTROLS =================== */
+.seg-control {
+  display: flex;
+  background: #F0EFEb;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+  width: 100%;
+}
+.seg-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: #666;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seg-btn.active {
+  background: #fff;
+  color: #111;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04);
+}
+.seg-btn:hover:not(.active) { color: #333; }
+
+/* =================== CHIP GROUPS =================== */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 7px 13px;
+  border-radius: 20px;
+  border: 1.5px solid #E5E4E0;
+  background: #fff;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.12s;
+  color: #444;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.chip:hover { border-color: #93C5FD; }
+.chip.selected {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  color: #2563EB;
+  font-weight: 500;
+}
+
+/* =================== WORK TYPE LIST =================== */
+.work-type-group {
+  padding: 0 16px;
+  margin-bottom: 20px;
+}
+.work-type-item {
+  display: flex;
+  align-items: center;
+  padding: 13px 14px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.12s;
+  gap: 12px;
+}
+.work-type-item:hover { border-color: #93C5FD; background: #FAFEFF; transform: translateX(2px); }
+.work-type-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #EFF6FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+.work-type-info { flex: 1; }
+.work-type-name { font-size: 15px; font-weight: 500; color: #111; }
+.work-type-desc { font-size: 12px; color: #999; margin-top: 1px; }
+.work-type-arrow { color: #C0BDB8; font-size: 14px; }
+
+/* =================== LOCATION PRESETS =================== */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 16px;
+  margin-bottom: 20px;
+}
+.preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 8px;
+  background: #fff;
+  border: 1.5px solid #E5E4E0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.preset-btn:hover { border-color: #93C5FD; background: #FAFEFF; }
+.preset-btn.selected { border-color: #2563EB; background: #EFF6FF; }
+.preset-btn.selected .preset-emoji { transform: scale(1.1); }
+.preset-emoji { font-size: 22px; }
+.preset-label { font-size: 12px; font-weight: 500; color: #444; text-align: center; }
+.preset-btn.selected .preset-label { color: #2563EB; }
+
+/* =================== SUMMARY ROWS =================== */
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-label { font-size: 13px; color: #666; }
+.summary-value { font-size: 13px; color: #111; font-weight: 500; }
+.summary-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 12px;
+  margin: 0 16px;
+}
+.summary-total-label { font-size: 15px; font-weight: 600; color: #111; }
+.summary-total-value { font-size: 20px; font-weight: 700; color: #2563EB; }
+
+/* =================== CLIENT VIEW =================== */
+.client-header {
+  background: #1E3A5F;
+  padding: 20px;
+  color: #fff;
+}
+.client-company { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin-bottom: 4px; }
+.client-quote-label { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+.client-quote-num { font-size: 12px; opacity: 0.6; margin-top: 2px; }
+.client-meta-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  margin: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.07);
+}
+.client-meta-item { }
+.client-meta-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #999; margin-bottom: 3px; }
+.client-meta-val { font-size: 13px; color: #111; font-weight: 500; }
+.location-section {
+  margin: 0 16px 16px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.07);
+  overflow: hidden;
+}
+.location-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #F8F8F6;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+.location-section-name { font-size: 14px; font-weight: 600; color: #111; }
+.location-section-total { font-size: 14px; font-weight: 600; color: #2563EB; }
+.line-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  gap: 8px;
+}
+.line-item-row:last-child { border-bottom: none; }
+.line-item-info { flex: 1; }
+.line-item-name { font-size: 13px; font-weight: 500; color: #111; }
+.line-item-detail { font-size: 11px; color: #999; margin-top: 2px; }
+.line-item-amount { font-size: 13px; font-weight: 600; color: #111; white-space: nowrap; }
+.client-totals {
+  margin: 0 16px 16px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.07);
+  padding: 14px;
+}
+.totals-final-row {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1.5px solid #111;
+}
+.totals-final-label { font-size: 15px; font-weight: 700; color: #111; }
+.totals-final-value { font-size: 17px; font-weight: 700; color: #2563EB; }
+.client-terms {
+  margin: 0 16px 20px;
+  background: #F8F8F6;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 11px;
+  color: #999;
+  line-height: 1.6;
+}
+.client-terms strong { color: #666; font-weight: 600; }
+
+/* =================== DIVIDER =================== */
+.divider {
+  height: 1px;
+  background: rgba(0,0,0,0.06);
+  margin: 4px 0;
+}
+.section-divider {
+  height: 8px;
+  background: #F0EFEb;
+  margin: 4px 0;
+}
+
+/* =================== MISC =================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 10px;
+}
+.empty-icon { font-size: 36px; opacity: 0.4; }
+.empty-title { font-size: 16px; font-weight: 600; color: #999; }
+.empty-subtitle { font-size: 13px; color: #BBB; text-align: center; }
+
+.info-banner {
+  margin: 0 16px 14px;
+  padding: 10px 14px;
+  background: #EFF6FF;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #2563EB;
+  border: 1px solid #BFDBFE;
+  line-height: 1.5;
+}
+
+.total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #F0EFEb;
+  margin-bottom: 10px;
+}
+.total-bar-label { font-size: 13px; color: #888; font-weight: 500; }
+.total-bar-value { font-size: 18px; font-weight: 700; color: #111; }
+
+.field-note { font-size: 11px; color: #2563EB; background: #EFF6FF; padding: 4px 10px; border-radius: 6px; display: inline-block; margin-top: 4px; }
+
+/* =================== RIGHT SIDEBAR =================== */
+.sidebar {
+  flex: 1;
+  min-width: 300px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+.panel {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+.panel-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.panel-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #888;
+}
+.panel-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: #EFF6FF;
+  color: #2563EB;
+}
+.panel-body { padding: 14px 16px; }
+
+.info-row {
+  margin-bottom: 14px;
+}
+.info-row:last-child { margin-bottom: 0; }
+.info-row-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #BBB;
+  margin-bottom: 4px;
+}
+.info-row-value {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.5;
+}
+.info-row-value ul { padding-left: 16px; }
+.info-row-value li { margin-bottom: 2px; }
+
+/* Live context */
+.context-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.context-item {
+  background: #F8F8F6;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.context-item-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #AAA;
+  margin-bottom: 3px;
+}
+.context-item-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111;
+  word-break: break-all;
+}
+.context-item-value.money { color: #2563EB; }
+.context-item-value.muted { color: #BBB; font-style: italic; font-weight: 400; }
+.context-wide { grid-column: 1 / -1; }
+
+/* Debug panel */
+.debug-body {
+  padding: 12px 14px;
+  background: #0F1117;
+  font-family: 'SF Mono', 'Menlo', monospace;
+  font-size: 11px;
+  color: #7DD3FC;
+  line-height: 1.6;
+  max-height: 320px;
+  overflow-y: auto;
+  border-radius: 0 0 14px 14px;
+}
+.debug-key { color: #F472B6; }
+.debug-str { color: #86EFAC; }
+.debug-num { color: #FB923C; }
+.debug-bool { color: #A78BFA; }
+.debug-null { color: #6B7280; }
+
+/* Scrollbar for sidebar */
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 4px; }
+
+/* =================== CONFIGURE FORM SPECIFIC =================== */
+.form-config-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+.config-type-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #EFF6FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.config-type-name { font-size: 18px; font-weight: 600; color: #111; }
+.config-type-cat { font-size: 12px; color: #999; margin-top: 2px; }
+
+.price-preview-bar {
+  margin: 0 16px 16px;
+  padding: 12px 14px;
+  background: #1E3A5F;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.price-preview-label { font-size: 12px; color: rgba(255,255,255,0.6); font-weight: 500; }
+.price-preview-value { font-size: 20px; font-weight: 700; color: #fff; }
+
+/* New Quote FAB */
+.fab {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #2563EB;
+  color: white;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+  cursor: pointer;
+  transition: all 0.15s;
+  z-index: 10;
+  font-weight: 300;
+}
+.fab:hover { background: #1D4ED8; transform: scale(1.05); }
+.fab:active { transform: scale(0.96); }
+
+/* Validation state */
+.input-error { border-color: #FCA5A5 !important; }
+.error-msg { font-size: 11px; color: #EF4444; margin-top: 4px; }
+.form-row-note {
+  font-size: 12px;
+  color: #AAA;
+  padding: 6px 0;
+  text-align: center;
+}
+
+/* Quote number badge */
+.quote-num-badge {
+  font-size: 10px;
+  color: #999;
+  font-weight: 500;
+}
+
+/* Nav tabs */
+.nav-tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  background: rgba(250,250,248,0.95);
+}
+.nav-tab {
+  flex: 1;
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #999;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+.nav-tab.active {
+  color: #2563EB;
+  border-bottom-color: #2563EB;
+  background: rgba(239,246,255,0.3);
+}
+
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===== LEFT: DEVICE ===== -->
+  <div class="device-wrap">
+    <div class="device-label">Mobile Preview — 390px</div>
+    <div class="device-frame">
+      <div class="device-notch"></div>
+      <div class="device-screen">
+        <div class="status-bar">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0.5" width="3" height="11.5" rx="1"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" opacity="0.3"/></svg>
+            <svg width="15" height="12" viewBox="0 0 15 12" fill="currentColor"><path d="M7.5 2.5C9.8 2.5 11.8 3.5 13.1 5.1L14.3 3.9C12.6 2 10.2 0.8 7.5 0.8C4.8 0.8 2.4 2 0.7 3.9L1.9 5.1C3.2 3.5 5.2 2.5 7.5 2.5Z"/><path d="M7.5 5.5C9 5.5 10.3 6.1 11.3 7.1L12.5 5.9C11.1 4.6 9.4 3.8 7.5 3.8C5.6 3.8 3.9 4.6 2.5 5.9L3.7 7.1C4.7 6.1 6 5.5 7.5 5.5Z"/><circle cx="7.5" cy="10" r="1.5"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" stroke="currentColor" stroke-opacity="0.35"/><rect x="1.5" y="1.5" width="18" height="9" rx="2.5" fill="currentColor"/><path d="M23.5 4.5V7.5C24.3 7.2 24.3 4.8 23.5 4.5Z" fill="currentColor" fill-opacity="0.4"/></svg>
+          </div>
+        </div>
+        <div id="screen-root" style="flex:1;overflow:hidden;display:flex;flex-direction:column;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RIGHT: INFO + DEBUG ===== -->
+  <div class="sidebar" id="sidebar">
+
+    <div class="panel" id="info-panel">
+      <div class="panel-header">
+        <span class="panel-title">Screen Info</span>
+        <span class="panel-badge" id="screen-badge">quoteList</span>
+      </div>
+      <div class="panel-body" id="info-content">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <div class="panel" id="context-panel">
+      <div class="panel-header">
+        <span class="panel-title">Live Context</span>
+        <span class="panel-badge" style="background:#F0FDF4;color:#16A34A;">LIVE</span>
+      </div>
+      <div class="panel-body">
+        <div class="context-grid" id="context-grid">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="debug-panel">
+      <div class="panel-header">
+        <span class="panel-title">Debug State</span>
+        <span class="panel-badge" style="background:#0F1117;color:#7DD3FC;">JSON</span>
+      </div>
+      <div class="debug-body" id="debug-content">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   LINKUP QUOTE BUILDER — DEV PROTOTYPE
+   Interactive simulation of the full quoting flow.
+   ============================================================ */
+
+// ===== UTILITIES =====
+function uid() {
+  return 'id_' + Math.random().toString(36).substr(2, 9);
+}
+function fmt(n) {
+  return '$' + (n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function fmtNum(n) {
+  return (n || 0).toFixed(2);
+}
+function today() {
+  return new Date().toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function quoteNum(id) {
+  return 'QT-' + id.substr(-5).toUpperCase();
+}
+
+// ===== WORK CONFIG =====
+const WORK_CONFIG = {
+  flooring: {
+    label: 'Flooring', category: 'Interior', icon: '🪵',
+    desc: 'Hardwood, vinyl, tile, carpet installation',
+    defaultSpecs: { length: '', width: '', material: 'Vinyl', underlayment: 'None', removal: 'No Removal', notes: '' },
+    calcTotal(s) {
+      const area = (parseFloat(s.length)||0) * (parseFloat(s.width)||0);
+      const mat = {Vinyl:4.5, Hardwood:12, Tile:9, Carpet:4.5, Laminate:5}[s.material]||4.5;
+      const und = {None:0, Standard:0.75, Premium:1.5}[s.underlayment]||0;
+      const rem = {'No Removal':0, 'Remove Existing':1.5}[s.removal]||0;
+      return area * (mat + und + rem);
+    },
+    describeItem(s) {
+      const area = ((parseFloat(s.length)||0)*(parseFloat(s.width)||0)).toFixed(0);
+      return `${s.material} flooring — ${area} sqft`;
+    },
+    detailItem(s) {
+      const bits = [];
+      if (s.underlayment !== 'None') bits.push(s.underlayment + ' underlayment');
+      if (s.removal !== 'No Removal') bits.push('includes removal');
+      return bits.join(', ') || `${s.length}ft × ${s.width}ft area`;
+    }
+  },
+  painting: {
+    label: 'Painting', category: 'Interior', icon: '🎨',
+    desc: 'Interior wall & ceiling painting',
+    defaultSpecs: { wallArea: '', coats: '2 Coats', finish: 'Eggshell', primer: 'Primer Included', notes: '' },
+    calcTotal(s) {
+      const area = parseFloat(s.wallArea)||0;
+      const coatNum = {'1 Coat':1,'2 Coats':2,'3 Coats':3}[s.coats]||2;
+      const rate = {Flat:0.7, Eggshell:0.8, Satin:0.85, 'Semi-Gloss':0.9, Gloss:1.0}[s.finish]||0.8;
+      const primerCost = s.primer === 'Primer Included' ? area * 0.3 : 0;
+      return area * coatNum * rate + primerCost;
+    },
+    describeItem(s) {
+      return `Painting — ${s.wallArea} sqft, ${s.coats}`;
+    },
+    detailItem(s) {
+      return `${s.finish} finish · ${s.primer}`;
+    }
+  },
+  drywall: {
+    label: 'Drywall', category: 'Interior', icon: '🧱',
+    desc: 'Supply and install drywall',
+    defaultSpecs: { area: '', boardType: '1/2" Standard', finishLevel: 'Level 4', notes: '' },
+    calcTotal(s) {
+      const area = parseFloat(s.area)||0;
+      const mat = {'1/2" Standard':1.8, '5/8" Type X':2.2, '1/2" Moisture':2.4}[s.boardType]||1.8;
+      const fin = {'Level 2':1.5, 'Level 3':2.0, 'Level 4':2.8, 'Level 5':3.5}[s.finishLevel]||2.8;
+      return area * (mat + fin);
+    },
+    describeItem(s) {
+      return `Drywall ${s.boardType} — ${s.area} sqft`;
+    },
+    detailItem(s) {
+      return `${s.finishLevel} finish`;
+    }
+  },
+  insulation: {
+    label: 'Insulation', category: 'Interior', icon: '🌡️',
+    desc: 'Batt, blown, or spray foam insulation',
+    defaultSpecs: { area: '', type: 'Batt (R-20)', thickness: '5.5"', notes: '' },
+    calcTotal(s) {
+      const area = parseFloat(s.area)||0;
+      const rate = {'Batt (R-14)':0.8, 'Batt (R-20)':1.1, 'Batt (R-28)':1.6, 'Blown-In':1.3, 'Spray Foam':3.2}[s.type]||1.1;
+      return area * rate;
+    },
+    describeItem(s) {
+      return `Insulation ${s.type} — ${s.area} sqft`;
+    },
+    detailItem(s) {
+      return `Thickness: ${s.thickness}`;
+    }
+  },
+  window: {
+    label: 'Window', category: 'Openings', icon: '🪟',
+    desc: 'Supply and install windows',
+    defaultSpecs: { style: 'Casement', width: '36', height: '48', quantity: '1', extColor: 'White', intColor: 'White', glassType: 'Low-E', upgrades: [], notes: '' },
+    calcTotal(s) {
+      const qty = parseInt(s.quantity)||1;
+      const base = {Casement:480, 'Single Hung':380, 'Double Hung':420, Slider:350, 'Picture/Fixed':280, 'Bay/Bow':1200}[s.style]||480;
+      const glassAdd = {'Clear':0,'Low-E':80,'Tempered':60,'Low-E + Tempered':140}[s.glassType]||80;
+      const colorAdd = (s.extColor !== 'White' || s.intColor !== 'White') ? 60 : 0;
+      const w = parseInt(s.width)||36; const h = parseInt(s.height)||48;
+      const sizeAdj = ((w*h)/(36*48) - 1) * 100;
+      return qty * (base + glassAdd + colorAdd + sizeAdj);
+    },
+    describeItem(s) {
+      return `${s.style} Window × ${s.quantity}`;
+    },
+    detailItem(s) {
+      return `${s.width}"W × ${s.height}"H · ${s.glassType} glass`;
+    }
+  },
+  door: {
+    label: 'Door', category: 'Openings', icon: '🚪',
+    desc: 'Supply and install doors',
+    defaultSpecs: { style: 'Entry Door', width: '36', height: '80', quantity: '1', material: 'Steel', glassOption: 'No Glass', color: 'White', notes: '' },
+    calcTotal(s) {
+      const qty = parseInt(s.quantity)||1;
+      const base = {'Entry Door':650,'Interior Door':280,'Patio Door':1100,'Barn Door':480,'French Door':950,'Bi-fold':320}[s.style]||650;
+      const matAdd = {Steel:0, Fiberglass:180, Wood:220}[s.material]||0;
+      const glassAdd = {'No Glass':0,'Half Glass':120,'Full Glass':180,'Decorative Glass':250}[s.glassOption]||0;
+      return qty * (base + matAdd + glassAdd);
+    },
+    describeItem(s) {
+      return `${s.style} × ${s.quantity}`;
+    },
+    detailItem(s) {
+      return `${s.material} · ${s.glassOption} · ${s.width}"W`;
+    }
+  },
+  interlock: {
+    label: 'Interlock', category: 'Outdoor', icon: '🏡',
+    desc: 'Interlocking stone, driveways, patios',
+    defaultSpecs: { length: '', width: '', product: 'Holland Stone', thickness: '60mm', color: 'Charcoal', edging: 'Aluminum Edging', base: 'Standard Base', notes: '' },
+    calcTotal(s) {
+      const area = (parseFloat(s.length)||0)*(parseFloat(s.width)||0);
+      const prod = {'Holland Stone':16,'Brussels Block':22,'Mega-Arbel':28,'Permacon':18,'Techo-Bloc':25}[s.product]||16;
+      const base = {'Standard Base':0,'Reinforced Base':3.5}[s.base]||0;
+      return area * (prod + base);
+    },
+    describeItem(s) {
+      const area = ((parseFloat(s.length)||0)*(parseFloat(s.width)||0)).toFixed(0);
+      return `${s.product} — ${area} sqft`;
+    },
+    detailItem(s) {
+      return `${s.thickness} · ${s.color} · ${s.base}`;
+    }
+  },
+  roofing: {
+    label: 'Roofing', category: 'Outdoor', icon: '🏠',
+    desc: 'Shingles, flat roof, repairs',
+    defaultSpecs: { area: '', type: 'Architectural Shingles', tearOff: 'Tear-Off Included', layers: '1 Layer', underlayment: 'Ice & Water Shield', extras: [], notes: '' },
+    calcTotal(s) {
+      const area = parseFloat(s.area)||0;
+      const rate = {'3-Tab Shingles':4.2,'Architectural Shingles':5.5,'Metal Roofing':12,'Flat TPO':8,'Flat Modified Bitumen':7}[s.type]||5.5;
+      const tearAdd = {'Tear-Off Included':1.2,'No Tear-Off':0}[s.tearOff]||1.2;
+      const underAdd = {'Ice & Water Shield':0.6,'Synthetic Felt':0.3,'Standard Felt':0.2}[s.underlayment]||0.6;
+      return area * (rate + tearAdd + underAdd);
+    },
+    describeItem(s) {
+      return `${s.type} — ${s.area} sqft`;
+    },
+    detailItem(s) {
+      return `${s.tearOff} · ${s.underlayment}`;
+    }
+  },
+  fence: {
+    label: 'Fence', category: 'Outdoor', icon: '🌿',
+    desc: 'Wood, vinyl, chain link fencing',
+    defaultSpecs: { style: 'Privacy Wood', length: '', height: '6ft', postSize: '4×4 Posts', gates: '0', notes: '' },
+    calcTotal(s) {
+      const len = parseFloat(s.length)||0;
+      const gateCount = parseInt(s.gates)||0;
+      const base = {'Privacy Wood':38,'Vinyl Privacy':52,'Chain Link':22,'Split Rail':18,'Aluminum':65,'Cedar Board-on-Board':45}[s.style]||38;
+      const hAdj = {'4ft':0.8,'5ft':0.9,'6ft':1,'8ft':1.3}[s.height]||1;
+      const gatePrice = gateCount * 380;
+      return (len * base * hAdj) + gatePrice;
+    },
+    describeItem(s) {
+      return `${s.style} — ${s.length} ft`;
+    },
+    detailItem(s) {
+      const g = parseInt(s.gates)||0;
+      return `${s.height} · ${s.postSize}${g > 0 ? ` · ${g} gate(s)` : ''}`;
+    }
+  },
+  deck: {
+    label: 'Deck', category: 'Outdoor', icon: '🪑',
+    desc: 'Wood, composite, or PVC deck',
+    defaultSpecs: { length: '', width: '', material: 'Pressure Treated', railing: 'Wood Railing', steps: '0', finishing: 'Stain & Seal', notes: '' },
+    calcTotal(s) {
+      const area = (parseFloat(s.length)||0)*(parseFloat(s.width)||0);
+      const mat = {'Pressure Treated':28,'Cedar':38,'Composite (Trex)':55,'PVC/Vinyl':48}[s.material]||28;
+      const railLen = (parseFloat(s.length)||0)*2 + (parseFloat(s.width)||0);
+      const railRate = {'No Railing':0,'Wood Railing':35,'Aluminum Railing':65,'Glass Railing':120,'Cable Railing':90}[s.railing]||35;
+      const stepsAdd = (parseInt(s.steps)||0) * 280;
+      const finAdd = {'No Finishing':0,'Stain & Seal':area*1.5,'Paint':area*2}[s.finishing]||area*1.5;
+      return area*mat + railLen*railRate + stepsAdd + finAdd;
+    },
+    describeItem(s) {
+      const area = ((parseFloat(s.length)||0)*(parseFloat(s.width)||0)).toFixed(0);
+      return `${s.material} Deck — ${area} sqft`;
+    },
+    detailItem(s) {
+      return `${s.railing} · ${s.finishing}`;
+    }
+  },
+  custom: {
+    label: 'Custom / Misc', category: 'Other', icon: '✏️',
+    desc: 'Any other service or item',
+    defaultSpecs: { itemName: '', description: '', quantity: '1', unit: 'ea', unitPrice: '', notes: '' },
+    calcTotal(s) {
+      return (parseFloat(s.quantity)||1) * (parseFloat(s.unitPrice)||0);
+    },
+    describeItem(s) {
+      return s.itemName || 'Custom Item';
+    },
+    detailItem(s) {
+      return `Qty: ${s.quantity} × ${fmt(parseFloat(s.unitPrice)||0)}/${s.unit}`;
+    }
+  }
+};
+
+const WORK_GROUPS = [
+  { label: 'Interior', types: ['flooring','painting','drywall','insulation'] },
+  { label: 'Openings', types: ['window','door'] },
+  { label: 'Outdoor', types: ['interlock','roofing','fence','deck'] },
+  { label: 'Other', types: ['custom'] }
+];
+
+const LOCATION_PRESETS = [
+  { name: 'Living Room', emoji: '🛋️' },
+  { name: 'Kitchen', emoji: '🍳' },
+  { name: 'Bedroom', emoji: '🛏️' },
+  { name: 'Bathroom', emoji: '🚿' },
+  { name: 'Basement', emoji: '⬇️' },
+  { name: 'Garage', emoji: '🚗' },
+  { name: 'Front Yard', emoji: '🏡' },
+  { name: 'Backyard', emoji: '🌿' },
+  { name: 'Roof', emoji: '🏠' },
+  { name: 'Exterior', emoji: '🏗️' },
+  { name: 'Whole House', emoji: '🏘️' },
+  { name: 'Custom…', emoji: '✏️', custom: true },
+];
+
+const SCREEN_META = {
+  quoteList: {
+    screen: 'Quote List', purpose: 'Dashboard showing all quotes. Entry point for creating or reopening a quote.',
+    keyInputs: ['Tap quote card to reopen', 'Tap + to start new quote'],
+    systemLogic: 'Loads quotes array from state. Sorted by updatedAt desc.',
+    output: 'Routes to Quote Setup (new) or Quote Summary (existing)'
+  },
+  quoteSetup: {
+    screen: 'Quote Setup', purpose: 'Collects minimum required client info before any work can begin.',
+    keyInputs: ['Client Name (required)', 'Phone OR Email (at least one required)', 'Address / City (optional)'],
+    systemLogic: 'Validates: name + (phone || email). On save: creates Quote record, assigns ID, status = draft.',
+    output: 'Quote record created → navigates to Quote Summary'
+  },
+  quoteSummary: {
+    screen: 'Quote Summary', purpose: 'Central hub for the active quote. Shows all locations and financials.',
+    keyInputs: ['Add Location', 'Tap location to open it', 'Preview Quote', 'Send Quote'],
+    systemLogic: 'Aggregates all location totals. Applies 13% HST. Recalculates on every state change.',
+    output: 'Opens Select Location | Opens Location Dashboard | Opens Client View'
+  },
+  selectLocation: {
+    screen: 'Select / Create Location', purpose: 'User picks or names a location (room or zone) to add to the quote.',
+    keyInputs: ['Preset chips (Living Room, Kitchen, etc.)', 'Custom name input'],
+    systemLogic: 'Creates Location record linked to activeQuoteId. Locations have their own work item list.',
+    output: 'Location record created → navigates to Location Dashboard'
+  },
+  locationDashboard: {
+    screen: 'Location Dashboard', purpose: 'Workspace for one location. Shows all work items with edit/delete.',
+    keyInputs: ['Add Work button', 'Edit / Delete on work item cards', 'Done button'],
+    systemLogic: 'Sums all work item totals for location subtotal. Live update on any change.',
+    output: 'Opens Add Work | Returns to Quote Summary'
+  },
+  addWork: {
+    screen: 'Add Work', purpose: 'Work type selector — choose the category of work to add to this location.',
+    keyInputs: ['Work type list grouped by category'],
+    systemLogic: 'Sets configType in state. Passes default specs to Configure Work screen.',
+    output: 'Navigates to Configure Work with selected type'
+  },
+  configureWork: {
+    screen: 'Configure Work', purpose: 'Type-specific form to spec out a single work item. Live price preview.',
+    keyInputs: ['Dimensions/area inputs', 'Segmented controls for material/option choices', 'Notes field'],
+    systemLogic: 'Uses WORK_CONFIG[type].calcTotal(specs) for live preview. On save: creates WorkItem record.',
+    output: 'WorkItem saved → returns to Location Dashboard'
+  },
+  clientView: {
+    screen: 'Client View Quote', purpose: 'Clean printable quote view as client would see it.',
+    keyInputs: ['Back to edit', '(Share / Print buttons — prototype)'],
+    systemLogic: 'Read-only render of quote data. Grouped by location. Shows subtotal, HST, total.',
+    output: 'Read-only. Back returns to Quote Summary.'
+  }
+};
+
+// ===== STATE =====
+let state = {
+  currentScreen: 'quoteList',
+  prevScreen: null,
+  activeQuoteId: null,
+  activeLocationId: null,
+  configType: null,
+  editingWorkItemId: null,
+  mode: 'create',
+  selectedPreset: null,
+  customLocationName: '',
+  quotes: []
+};
+
+// Seed with demo data
+function seedDemoData() {
+  const q1id = uid();
+  const l1id = uid(); const l2id = uid();
+  const w1id = uid(); const w2id = uid(); const w3id = uid();
+  const q2id = uid();
+  const l3id = uid();
+  const w4id = uid();
+
+  state.quotes = [
+    {
+      id: q1id,
+      clientName: 'Marcus & Diane Chen',
+      phone: '647-555-0182',
+      email: 'mchen@email.com',
+      address: '47 Birchview Cres',
+      city: 'Markham',
+      status: 'draft',
+      createdAt: '2025-03-28',
+      tax: 0.13,
+      locations: [
+        {
+          id: l1id,
+          name: 'Living Room',
+          workItems: [
+            {
+              id: w1id,
+              type: 'flooring',
+              specs: { length: '18', width: '14', material: 'Hardwood', underlayment: 'Premium', removal: 'Remove Existing', notes: '' }
+            },
+            {
+              id: w2id,
+              type: 'painting',
+              specs: { wallArea: '620', coats: '2 Coats', finish: 'Eggshell', primer: 'Primer Included', notes: '' }
+            }
+          ]
+        },
+        {
+          id: l2id,
+          name: 'Kitchen',
+          workItems: [
+            {
+              id: w3id,
+              type: 'window',
+              specs: { style: 'Casement', width: '36', height: '42', quantity: '2', extColor: 'White', intColor: 'White', glassType: 'Low-E', upgrades: [], notes: '' }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: q2id,
+      clientName: 'Robert Palumbo',
+      phone: '905-555-0234',
+      email: '',
+      address: '91 Foxmill Blvd',
+      city: 'Stouffville',
+      status: 'sent',
+      createdAt: '2025-03-22',
+      tax: 0.13,
+      locations: [
+        {
+          id: l3id,
+          name: 'Front Yard',
+          workItems: [
+            {
+              id: w4id,
+              type: 'interlock',
+              specs: { length: '40', width: '18', product: 'Brussels Block', thickness: '60mm', color: 'Charcoal', edging: 'Aluminum Edging', base: 'Reinforced Base', notes: '' }
+            }
+          ]
+        }
+      ]
+    }
+  ];
+}
+seedDemoData();
+
+// ===== COMPUTED =====
+function getQuote(id) {
+  return state.quotes.find(q => q.id === id);
+}
+function getLocation(quoteId, locId) {
+  const q = getQuote(quoteId);
+  return q && q.locations.find(l => l.id === locId);
+}
+function workItemTotal(workItem) {
+  const cfg = WORK_CONFIG[workItem.type];
+  return cfg ? cfg.calcTotal(workItem.specs) : 0;
+}
+function locationTotal(loc) {
+  return loc.workItems.reduce((s, wi) => s + workItemTotal(wi), 0);
+}
+function quoteSubtotal(quote) {
+  return quote.locations.reduce((s, l) => s + locationTotal(l), 0);
+}
+function quoteTax(quote) {
+  return quoteSubtotal(quote) * quote.tax;
+}
+function quoteTotal(quote) {
+  return quoteSubtotal(quote) + quoteTax(quote);
+}
+
+// ===== NAVIGATION =====
+function navigate(screen, opts = {}) {
+  state.prevScreen = state.currentScreen;
+  state.currentScreen = screen;
+  if (opts.quoteId !== undefined) state.activeQuoteId = opts.quoteId;
+  if (opts.locationId !== undefined) state.activeLocationId = opts.locationId;
+  if (opts.configType !== undefined) state.configType = opts.configType;
+  if (opts.editingWorkItemId !== undefined) state.editingWorkItemId = opts.editingWorkItemId;
+  if (opts.mode !== undefined) state.mode = opts.mode;
+  state.selectedPreset = null;
+  state.customLocationName = '';
+  renderApp();
+}
+function goBack() {
+  // Smart back navigation
+  const map = {
+    quoteSetup: 'quoteList',
+    quoteSummary: 'quoteList',
+    selectLocation: 'quoteSummary',
+    locationDashboard: 'quoteSummary',
+    addWork: 'locationDashboard',
+    configureWork: 'addWork',
+    clientView: 'quoteSummary'
+  };
+  const prev = map[state.currentScreen] || 'quoteList';
+  if (state.currentScreen === 'configureWork' && state.editingWorkItemId) {
+    navigate('locationDashboard');
+    return;
+  }
+  navigate(prev);
+}
+
+// ===== MUTATIONS =====
+function createQuote(data) {
+  const id = uid();
+  const quote = { id, ...data, status: 'draft', createdAt: today(), tax: 0.13, locations: [] };
+  state.quotes.unshift(quote);
+  return id;
+}
+function addLocation(quoteId, name) {
+  const q = getQuote(quoteId);
+  if (!q) return null;
+  const id = uid();
+  q.locations.push({ id, name, workItems: [] });
+  return id;
+}
+function saveWorkItem(quoteId, locId, type, specs, editId) {
+  const loc = getLocation(quoteId, locId);
+  if (!loc) return;
+  if (editId) {
+    const wi = loc.workItems.find(w => w.id === editId);
+    if (wi) { wi.type = type; wi.specs = { ...specs }; }
+  } else {
+    loc.workItems.push({ id: uid(), type, specs: { ...specs } });
+  }
+}
+function deleteWorkItem(quoteId, locId, wiId) {
+  const loc = getLocation(quoteId, locId);
+  if (!loc) return;
+  loc.workItems = loc.workItems.filter(w => w.id !== wiId);
+}
+function deleteLocation(quoteId, locId) {
+  const q = getQuote(quoteId);
+  if (!q) return;
+  q.locations = q.locations.filter(l => l.id !== locId);
+}
+
+// ===== SVG ICONS =====
+const ICON_BACK = `<svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_ARROW = `<svg width="6" height="11" viewBox="0 0 6 11" fill="none"><path d="M1 1L5 5.5L1 10" stroke="#C0BDB8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_PLUS = `+`;
+
+// ===== SCREEN RENDERERS =====
+
+function renderQuoteList() {
+  return `
+    <div class="screen">
+      <div class="list-header">
+        <div class="list-header-top">
+          <div class="app-logo">Link<span>Up</span></div>
+          <span class="status-chip status-draft" style="font-size:11px;">Prototype</span>
+        </div>
+        <div class="header-tagline">Contractor Quote Builder</div>
+      </div>
+      <div class="screen-scroll">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px 4px;">
+          <div class="section-label" style="padding:12px 0 4px;">Recent Quotes</div>
+          <button class="btn btn-primary btn-sm" onclick="navigate('quoteSetup',{mode:'create'})">+ New Quote</button>
+        </div>
+        ${state.quotes.map(q => {
+          const total = quoteTotal(q);
+          const sub = quoteSubtotal(q);
+          const locCount = q.locations.length;
+          return `
+          <div class="quote-card" onclick="navigate('quoteSummary',{quoteId:'${q.id}'})">
+            <div class="quote-card-top">
+              <span class="quote-client">${q.clientName}</span>
+              <span class="quote-total">${fmt(total)}</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="quote-meta">${q.address ? q.address + ', ' : ''}${q.city || ''}${(!q.address && !q.city) ? 'No address' : ''}</span>
+              <span class="status-chip status-${q.status}">${q.status.charAt(0).toUpperCase()+q.status.slice(1)}</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+              <span class="quote-meta">${locCount} location${locCount !== 1 ? 's' : ''} · ${q.createdAt}</span>
+              <span class="quote-num-badge">${quoteNum(q.id)}</span>
+            </div>
+          </div>`;
+        }).join('')}
+        ${state.quotes.length === 0 ? `
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <div class="empty-title">No quotes yet</div>
+            <div class="empty-subtitle">Tap + New Quote to get started</div>
+          </div>` : ''}
+        <div style="height:80px;"></div>
+      </div>
+      <div class="fab" onclick="navigate('quoteSetup',{mode:'create'})">+</div>
+    </div>`;
+}
+
+// Form state for quote setup
+let qsForm = { clientName: '', phone: '', email: '', address: '', city: '' };
+
+function renderQuoteSetup() {
+  const f = qsForm;
+  const isValid = f.clientName.trim() && (f.phone.trim() || f.email.trim());
+  return `
+    <div class="screen">
+      <div class="nav-bar">
+        <button class="back-btn" onclick="goBack()">${ICON_BACK} Quotes</button>
+        <span class="nav-title">New Quote</span>
+      </div>
+      <div class="screen-scroll">
+        <div class="page-title">Client Information</div>
+        <div class="page-subtitle">Required before work can be added</div>
+        <div class="form-section">
+
+          <div class="form-group">
+            <label class="form-label">Client Name <span class="required">*</span></label>
+            <input class="form-input ${f.clientName ? 'has-value' : ''}" type="text" id="qs-name" placeholder="e.g. John Smith" value="${escHtml(f.clientName)}" oninput="qsForm.clientName=this.value;updateSetupBtn();">
+          </div>
+
+          <div class="section-label" style="padding:4px 0 8px;">Contact <span style="color:#EF4444;font-size:10px;font-weight:500;">— Phone or Email required</span></div>
+          <div class="input-row">
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input class="form-input ${f.phone ? 'has-value' : ''}" type="tel" id="qs-phone" placeholder="416-555-0100" value="${escHtml(f.phone)}" oninput="qsForm.phone=this.value;updateSetupBtn();">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input ${f.email ? 'has-value' : ''}" type="email" id="qs-email" placeholder="name@email.com" value="${escHtml(f.email)}" oninput="qsForm.email=this.value;updateSetupBtn();">
+            </div>
+          </div>
+
+          <div class="section-label" style="padding:4px 0 8px;">Address <span style="color:#AAA;font-size:10px;font-weight:400;">— recommended</span></div>
+          <div class="form-group">
+            <label class="form-label">Street Address</label>
+            <input class="form-input ${f.address ? 'has-value' : ''}" type="text" id="qs-addr" placeholder="123 Main St" value="${escHtml(f.address)}" oninput="qsForm.address=this.value;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input class="form-input ${f.city ? 'has-value' : ''}" type="text" id="qs-city" placeholder="Markham" value="${escHtml(f.city)}" oninput="qsForm.city=this.value;">
+          </div>
+        </div>
+        <div style="height:80px;"></div>
+      </div>
+      <div class="bottom-bar">
+        <button class="btn btn-primary btn-full" id="qs-continue-btn" ${isValid?'':'disabled'} onclick="submitQuoteSetup()">Save & Continue →</button>
+      </div>
+    </div>`;
+}
+
+function updateSetupBtn() {
+  const btn = document.getElementById('qs-continue-btn');
+  if (!btn) return;
+  const f = qsForm;
+  const valid = f.clientName.trim() && (f.phone.trim() || f.email.trim());
+  btn.disabled = !valid;
+}
+
+function submitQuoteSetup() {
+  const f = qsForm;
+  if (!f.clientName.trim() || !(f.phone.trim() || f.email.trim())) return;
+  const id = createQuote({ clientName: f.clientName, phone: f.phone, email: f.email, address: f.address, city: f.city });
+  qsForm = { clientName: '', phone: '', email: '', address: '', city: '' };
+  navigate('quoteSummary', { quoteId: id });
+}
+
+function renderQuoteSummary() {
+  const q = getQuote(state.activeQuoteId);
+  if (!q) return `<div class="screen"><div style="padding:20px;color:#999;">Quote not found.</div></div>`;
+  const sub = quoteSubtotal(q);
+  const tax = quoteTax(q);
+  const total = quoteTotal(q);
+  return `
+    <div class="screen">
+      <div class="nav-bar">
+        <button class="back-btn" onclick="navigate('quoteList')">${ICON_BACK} Quotes</button>
+        <div>
+          <span class="nav-title">${q.clientName.split(' ')[0]}'s Quote</span>
+        </div>
+        <button class="nav-action" onclick="navigate('clientView')">Preview</button>
+      </div>
+      <div class="screen-scroll">
+
+        <!-- Client block -->
+        <div style="margin:12px 16px 0;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,0.07);padding:14px 16px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+            <div>
+              <div style="font-size:16px;font-weight:600;color:#111;">${escHtml(q.clientName)}</div>
+              <div style="font-size:12px;color:#888;margin-top:3px;">${q.phone ? '📞 '+escHtml(q.phone) : ''}${q.phone && q.email ? ' · ' : ''}${q.email ? '✉️ '+escHtml(q.email) : ''}</div>
+              ${q.address ? `<div style="font-size:12px;color:#888;margin-top:2px;">📍 ${escHtml(q.address)}${q.city ? ', '+escHtml(q.city) : ''}</div>` : ''}
+            </div>
+            <div style="text-align:right;">
+              <span class="status-chip status-${q.status}">${q.status.charAt(0).toUpperCase()+q.status.slice(1)}</span>
+              <div style="font-size:10px;color:#BBB;margin-top:4px;">${quoteNum(q.id)}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Locations -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px;">
+          <span class="section-label" style="padding:0;">Locations</span>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('selectLocation')">+ Add</button>
+        </div>
+
+        ${q.locations.length === 0 ? `
+          <div class="empty-state" style="padding:24px 20px;">
+            <div class="empty-icon">📍</div>
+            <div class="empty-title">No locations yet</div>
+            <div class="empty-subtitle">Add a location to start adding work</div>
+            <button class="btn btn-primary" style="margin-top:12px;" onclick="navigate('selectLocation')">+ Add First Location</button>
+          </div>` : ''}
+
+        ${q.locations.map(loc => {
+          const lt = locationTotal(loc);
+          const wc = loc.workItems.length;
+          return `
+          <div class="location-card" onclick="navigate('locationDashboard',{locationId:'${loc.id}'})">
+            <div class="location-card-top">
+              <span class="location-name">${escHtml(loc.name)}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="location-total">${fmt(lt)}</span>
+                <span style="color:#C0BDB8;">${ICON_ARROW}</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="location-meta">${wc} work item${wc !== 1 ? 's' : ''}</span>
+              <button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:12px;color:#EF4444;" onclick="event.stopPropagation();confirmDeleteLocation('${q.id}','${loc.id}')">Remove</button>
+            </div>
+          </div>`;
+        }).join('')}
+
+        <!-- Totals -->
+        ${q.locations.length > 0 ? `
+          <div class="section-label">Summary</div>
+          <div style="margin:0 16px 12px;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,0.07);padding:14px 16px;">
+            <div class="summary-row">
+              <span class="summary-label">Subtotal</span>
+              <span class="summary-value">${fmt(sub)}</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">HST (13%)</span>
+              <span class="summary-value">${fmt(tax)}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1.5px solid #111;margin-top:6px;">
+              <span style="font-size:15px;font-weight:700;color:#111;">Total</span>
+              <span style="font-size:20px;font-weight:700;color:#2563EB;">${fmt(total)}</span>
+            </div>
+          </div>
+        ` : ''}
+
+        <div style="height:90px;"></div>
+      </div>
+      <div class="bottom-bar">
+        <div class="bottom-bar-row">
+          <button class="btn btn-secondary" style="flex:1;" onclick="navigate('selectLocation')">+ Location</button>
+          <button class="btn btn-primary" style="flex:2;" onclick="navigate('clientView')">Preview Quote →</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderSelectLocation() {
+  const q = getQuote(state.activeQuoteId);
+  const isCustom = state.selectedPreset === 'custom';
+  const canContinue = state.selectedPreset && (!isCustom || state.customLocationName.trim());
+  return `
+    <div class="screen">
+      <div class="nav-bar">
+        <button class="back-btn" onclick="goBack()">${ICON_BACK} Quote</button>
+        <span class="nav-title">Add Location</span>
+      </div>
+      <div class="screen-scroll">
+        <div class="page-title">Choose Area</div>
+        <div class="page-subtitle">What area or room does this work cover?</div>
+        <div class="preset-grid">
+          ${LOCATION_PRESETS.map(p => {
+            const key = p.custom ? 'custom' : p.name;
+            const sel = state.selectedPreset === key;
+            return `
+            <button class="preset-btn ${sel ? 'selected' : ''}" onclick="selectPreset('${key}')">
+              <span class="preset-emoji">${p.emoji}</span>
+              <span class="preset-label">${p.name}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        ${isCustom ? `
+          <div class="form-section">
+            <div class="form-group">
+              <label class="form-label">Location Name <span class="required">*</span></label>
+              <input class="form-input" type="text" id="custom-loc-input" placeholder="e.g. Master Bedroom, Front Porch…" value="${escHtml(state.customLocationName)}" oninput="state.customLocationName=this.value;updateAddLocBtn();" autofocus>
+            </div>
+          </div>
+        ` : ''}
+        <div style="height:80px;"></div>
+      </div>
+      <div class="bottom-bar">
+        <button class="btn btn-primary btn-full" id="add-loc-btn" ${canContinue?'':'disabled'} onclick="submitAddLocation()">Add Location →</button>
+      </div>
+    </div>`;
+}
+
+function selectPreset(key) {
+  state.selectedPreset = key;
+  state.customLocationName = '';
+  renderApp();
+}
+
+function updateAddLocBtn() {
+  const btn = document.getElementById('add-loc-btn');
+  if (!btn) return;
+  const isCustom = state.selectedPreset === 'custom';
+  const ok = state.selectedPreset && (!isCustom || state.customLocationName.trim());
+  btn.disabled = !ok;
+}
+
+function submitAddLocation() {
+  const isCustom = state.selectedPreset === 'custom';
+  const name = isCustom ? state.customLocationName.trim() : state.selectedPreset;
+  if (!name) return;
+  const locId = addLocation(state.activeQuoteId, name);
+  navigate('locationDashboard', { locationId: locId });
+}
+
+function renderLocationDashboard() {
+  const q = getQuote(state.activeQuoteId);
+  const loc = q && q.locations.find(l => l.id === state.activeLocationId);
+  if (!loc) return `<div class="screen"><div style="padding:20px;color:#999;">Location not found.</div></div>`;
+  const lt = locationTotal(loc);
+  return `
+    <div class="screen">
+      <div class="nav-bar">
+        <button class="back-btn" onclick="navigate('quoteSummary')">${ICON_BACK} Quote</button>
+        <div>
+          <span class="nav-title">${escHtml(loc.name)}</span>
+        </div>
+        <button class="nav-action" onclick="navigate('addWork')">+ Work</button>
+      </div>
+      <div class="total-bar">
+        <span class="total-bar-label">Location Total</span>
+        <span class="total-bar-value">${fmt(lt)}</span>
+      </div>
+      <div class="screen-scroll">
+
+        ${loc.workItems.length === 0 ? `
+          <div class="empty-state">
+            <div class="empty-icon">🔨</div>
+            <div class="empty-title">No work items yet</div>
+            <div class="empty-subtitle">Tap Add Work to spec out the first item</div>
+            <button class="btn btn-primary" style="margin-top:14px;" onclick="navigate('addWork')">+ Add Work Item</button>
+          </div>` : ''}
+
+        ${loc.workItems.map(wi => {
+          const cfg = WORK_CONFIG[wi.type];
+          if (!cfg) return '';
+          const total = workItemTotal(wi);
+          return `
+          <div class="work-card">
+            <div class="work-card-body">
+              <div class="work-card-icon">${cfg.icon}</div>
+              <div class="work-card-info">
+                <div class="work-card-type">${cfg.category} · ${cfg.label}</div>
+                <div class="work-card-desc">${cfg.describeItem(wi.specs)}</div>
+                <div class="work-card-detail">${cfg.detailItem(wi.specs)}</div>
+              </div>
+              <div class="work-card-total">${fmt(total)}</div>
+            </div>
+            <div class="work-card-actions">
+              <div class="work-card-action edit" onclick="navigate('configureWork',{configType:'${wi.type}',editingWorkItemId:'${wi.id}',mode:'edit'})">Edit</div>
+              <div class="work-card-action delete" onclick="confirmDeleteWorkItem('${q.id}','${loc.id}','${wi.id}')">Delete</div>
+            </div>
+          </div>`;
+        }).join('')}
+
+        ${loc.workItems.length > 0 ? `
+          <div style="margin:8px 16px 4px;background:#F8F8F6;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;color:#888;">${loc.workItems.length} item${loc.workItems.length!==1?'s':''}</span>
+            <span style="font-size:14px;font-weight:600;color:#111;">${fmt(lt)}</span>
+          </div>
+        ` : ''}
+
+        <div style="height:90px;"></div>
+      </div>
+      <div class="bottom-bar">
+        <div class="bottom-bar-row">
+          <button class="btn btn-secondary" style="flex:1;" onclick="navigate('addWork')">+ Add Work</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="navigate('quoteSummary')">Done ✓</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function confirmDeleteWorkItem(quoteId, locId, wiId) {
+  if (confirm('Remove this work item?')) {
+    deleteWorkItem(quoteId, locId, wiId);
+    renderApp();
+  }
+}
+function confirmDeleteLocation(quoteId, locId) {
+  if (confirm('Remove this location and all its work items?')) {
+    deleteLocation(quoteId, locId);
+    renderApp();
+  }
+}
+
+function renderAddWork() {
+  return `
+    <div class="screen">
+      <div class="nav-bar">
+        <button class="back-btn" onclick="goBack()">${ICON_BACK} Location</button>
+        <span class="nav-title">Add Work</span>
+      </div>
+      <div class="screen-scroll">
+        <div class="page-title">Work Type</div>
+        <div class="page-subtitle">Select the type of work for this location</div>
+        ${WORK_GROUPS.map(group => `
+          <div class="section-label">${group.label}</div>
+          <div class="work-type-group">
+            ${group.types.map(type => {
+              const cfg = WORK_CONFIG[type];
+              return `
+              <div class="work-type-item" onclick="navigate('configureWork',{configType:'${type}',editingWorkItemId:null,mode:'create'})">
+                <div class="work-type-icon">${cfg.icon}</div>
+                <div class="work-type-info">
+                  <div class="work-type-name">${cfg.label}</div>
+                  <div class="work-type-desc">${cfg.desc}</div>
+                </div>
+                <div class="work-type-arrow">${ICON_ARROW}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        `).join('')}
+        <div style="height:30px;"></div>
+      </div>
+    </div>`;
+}
+
+// Live config form specs
+let cfgSpecs = {};
+let cfgType = null;
+
+function renderConfigureWork() {
+  const type = state.configType;
+  const cfg = WORK_CONFIG[type];
+  if (!cfg) return `<div class="screen"><div style="padding:20px;color:#999;">Unknown type.</div></div>`;
+
+  // Init specs
+  if (cfgType !== type || state.mode === 'create' && !state.editingWorkItemId) {
+    if (state.editingWorkItemId) {
+      const loc = getLocation(state.activeQuoteId, state.activeLocationId);
+      const wi = loc && loc.workItems.find(w => w.id === state.editingWorkItemId);
+      cfgSpecs = wi ? { ...wi.specs } : { ...cfg.defaultSpecs };
+    } else {
+      cfgSpecs = { ...cfg.defaultSpecs };
+    }
+    cfgType = type;
+  }
+
+  const total = cfg.calcTotal(cfgSpecs);
+
+  return `
+    <div class="screen">
+      <div class="nav-bar">
+        <button class="back-btn" onclick="${state.editingWorkItemId ? "navigate('locationDashboard')" : "goBack()"}">${ICON_BACK} ${state.editingWorkItemId ? 'Location' : 'Work Types'}</button>
+        <span class="nav-title">${state.editingWorkItemId ? 'Edit' : 'New'} ${cfg.label}</span>
+      </div>
+      <div class="screen-scroll">
+        <div class="form-config-header">
+          <div class="config-type-icon">${cfg.icon}</div>
+          <div>
+            <div class="config-type-name">${cfg.label}</div>
+            <div class="config-type-cat">${cfg.category}</div>
+          </div>
+        </div>
+        <div class="price-preview-bar">
+          <span class="price-preview-label">Estimated Total</span>
+          <span class="price-preview-value" id="cfg-price-preview">${fmt(total)}</span>
+        </div>
+        <div class="form-section">
+          ${renderWorkForm(type)}
+        </div>
+        <div style="height:90px;"></div>
+      </div>
+      <div class="bottom-bar">
+        <button class="btn btn-primary btn-full" onclick="saveWorkItemFromForm()">
+          ${state.editingWorkItemId ? 'Update Work Item' : 'Save Work Item'} ✓
+        </button>
+      </div>
+    </div>`;
+}
+
+function updateCfgPrice() {
+  const cfg = WORK_CONFIG[cfgType];
+  if (!cfg) return;
+  const total = cfg.calcTotal(cfgSpecs);
+  const el = document.getElementById('cfg-price-preview');
+  if (el) el.textContent = fmt(total);
+  updateDebugPanel();
+}
+
+function seg(fieldKey, options) {
+  return `
+    <div class="seg-control">
+      ${options.map(o => `
+        <button class="seg-btn ${cfgSpecs[fieldKey] === o ? 'active' : ''}" onclick="cfgSpecs['${fieldKey}']='${o}';updateCfgPrice();rerenderForm();">${o}</button>
+      `).join('')}
+    </div>`;
+}
+
+function rerenderForm() {
+  const formEl = document.querySelector('.form-section');
+  if (formEl && cfgType) {
+    formEl.innerHTML = renderWorkForm(cfgType);
+  }
+  updateCfgPrice();
+  updateDebugPanel();
+}
+
+function renderWorkForm(type) {
+  switch(type) {
+    case 'flooring': return renderFlooringForm();
+    case 'painting': return renderPaintingForm();
+    case 'drywall': return renderDrywallForm();
+    case 'insulation': return renderInsulationForm();
+    case 'window': return renderWindowForm();
+    case 'door': return renderDoorForm();
+    case 'interlock': return renderInterlockForm();
+    case 'roofing': return renderRoofingForm();
+    case 'fence': return renderFenceForm();
+    case 'deck': return renderDeckForm();
+    case 'custom': return renderCustomForm();
+    default: return '<p style="color:#999;padding:20px;text-align:center;">Form for this type not yet implemented.</p>';
+  }
+}
+
+function inputEvt(field) {
+  return `oninput="cfgSpecs['${field}']=this.value;updateCfgPrice();"`;
+}
+
+function renderFlooringForm() {
+  const area = ((parseFloat(cfgSpecs.length)||0)*(parseFloat(cfgSpecs.width)||0)).toFixed(1);
+  return `
+    <div class="form-group">
+      <label class="form-label">Room Dimensions</label>
+      <div class="input-row">
+        <div class="form-group">
+          <label class="form-label">Length (ft)</label>
+          <input class="form-input" type="number" placeholder="18" value="${cfgSpecs.length}" ${inputEvt('length')}>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Width (ft)</label>
+          <input class="form-input" type="number" placeholder="14" value="${cfgSpecs.width}" ${inputEvt('width')}>
+        </div>
+      </div>
+      <div class="computed-display">Area: ${area} sqft</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Material</label>
+      ${seg('material', ['Vinyl', 'Hardwood', 'Tile', 'Carpet', 'Laminate'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Underlayment</label>
+      ${seg('underlayment', ['None', 'Standard', 'Premium'])}
+      <div class="form-hint">Standard +$0.75/sqft · Premium +$1.50/sqft</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Existing Floor</label>
+      ${seg('removal', ['No Removal', 'Remove Existing'])}
+      <div class="form-hint">Remove existing adds $1.50/sqft</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Additional notes…" value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderPaintingForm() {
+  return `
+    <div class="form-group">
+      <label class="form-label">Total Wall Area (sqft)</label>
+      <input class="form-input" type="number" placeholder="e.g. 620" value="${cfgSpecs.wallArea}" ${inputEvt('wallArea')}>
+      <div class="form-hint">Tip: Perimeter × ceiling height, less doors/windows</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Number of Coats</label>
+      ${seg('coats', ['1 Coat', '2 Coats', '3 Coats'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Paint Finish</label>
+      ${seg('finish', ['Flat', 'Eggshell', 'Satin', 'Semi-Gloss', 'Gloss'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Primer</label>
+      ${seg('primer', ['Primer Included', 'No Primer'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Feature walls, ceiling colour, etc." value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderDrywallForm() {
+  return `
+    <div class="form-group">
+      <label class="form-label">Area (sqft)</label>
+      <input class="form-input" type="number" placeholder="e.g. 400" value="${cfgSpecs.area}" ${inputEvt('area')}>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Board Type</label>
+      ${seg('boardType', ['1/2" Standard', '5/8" Type X', '1/2" Moisture'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Finish Level</label>
+      ${seg('finishLevel', ['Level 2', 'Level 3', 'Level 4', 'Level 5'])}
+      <div class="form-hint">Level 4 is standard for painted walls · Level 5 for high-gloss/critical lighting</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Corners, archways, etc." value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderInsulationForm() {
+  return `
+    <div class="form-group">
+      <label class="form-label">Area (sqft)</label>
+      <input class="form-input" type="number" placeholder="e.g. 800" value="${cfgSpecs.area}" ${inputEvt('area')}>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Insulation Type</label>
+      ${seg('type', ['Batt (R-14)', 'Batt (R-20)', 'Batt (R-28)', 'Blown-In', 'Spray Foam'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Thickness</label>
+      ${seg('thickness', ['3.5"', '5.5"', '7.25"', 'Custom'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Attic, walls, basement ceiling…" value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderWindowForm() {
+  return `
+    <div class="form-group">
+      <label class="form-label">Window Style</label>
+      ${seg('style', ['Casement', 'Single Hung', 'Double Hung', 'Slider'])}
+      <div style="margin-top:6px;">
+        ${seg('style', ['Picture/Fixed', 'Bay/Bow'])}
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Dimensions</label>
+      <div class="input-row">
+        <div class="form-group">
+          <label class="form-label">Width (in)</label>
+          <input class="form-input" type="number" placeholder="36" value="${cfgSpecs.width}" ${inputEvt('width')}>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Height (in)</label>
+          <input class="form-input" type="number" placeholder="48" value="${cfgSpecs.height}" ${inputEvt('height')}>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Quantity</label>
+          <input class="form-input" type="number" placeholder="1" value="${cfgSpecs.quantity}" ${inputEvt('quantity')}>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Glass Type</label>
+      ${seg('glassType', ['Clear', 'Low-E', 'Tempered', 'Low-E + Tempered'])}
+    </div>
+    <div class="input-row">
+      <div class="form-group">
+        <label class="form-label">Exterior Colour</label>
+        ${seg('extColor', ['White', 'Black', 'Bronze', 'Clay'])}
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Interior Colour</label>
+      ${seg('intColor', ['White', 'Black', 'Bronze', 'Clay'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Grilles, obscure glass, screens…" value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderDoorForm() {
+  return `
+    <div class="form-group">
+      <label class="form-label">Door Style</label>
+      ${seg('style', ['Entry Door', 'Interior Door', 'Patio Door', 'French Door'])}
+      <div style="margin-top:6px;">
+        ${seg('style', ['Barn Door', 'Bi-fold'])}
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Dimensions</label>
+      <div class="input-row">
+        <div class="form-group">
+          <label class="form-label">Width (in)</label>
+          <input class="form-input" type="number" placeholder="36" value="${cfgSpecs.width}" ${inputEvt('width')}>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Height (in)</label>
+          <input class="form-input" type="number" placeholder="80" value="${cfgSpecs.height}" ${inputEvt('height')}>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Qty</label>
+          <input class="form-input" type="number" placeholder="1" value="${cfgSpecs.quantity}" ${inputEvt('quantity')}>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Door Material</label>
+      ${seg('material', ['Steel', 'Fiberglass', 'Wood'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Glass Option</label>
+      ${seg('glassOption', ['No Glass', 'Half Glass', 'Full Glass', 'Decorative Glass'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Colour</label>
+      ${seg('color', ['White', 'Black', 'Natural', 'Custom'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Sidelight, threshold, hardware…" value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderInterlockForm() {
+  const area = ((parseFloat(cfgSpecs.length)||0)*(parseFloat(cfgSpecs.width)||0)).toFixed(1);
+  return `
+    <div class="form-group">
+      <label class="form-label">Area Dimensions (ft)</label>
+      <div class="input-row">
+        <div class="form-group">
+          <label class="form-label">Length</label>
+          <input class="form-input" type="number" placeholder="40" value="${cfgSpecs.length}" ${inputEvt('length')}>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Width</label>
+          <input class="form-input" type="number" placeholder="18" value="${cfgSpecs.width}" ${inputEvt('width')}>
+        </div>
+      </div>
+      <div class="computed-display">Area: ${area} sqft</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Product</label>
+      ${seg('product', ['Holland Stone', 'Brussels Block', 'Mega-Arbel', 'Permacon', 'Techo-Bloc'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Thickness</label>
+      ${seg('thickness', ['60mm', '80mm', '100mm'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Colour</label>
+      ${seg('color', ['Charcoal', 'Beige', 'Buff', 'Natural', 'Red'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Base Preparation</label>
+      ${seg('base', ['Standard Base', 'Reinforced Base'])}
+      <div class="form-hint">Reinforced Base adds $3.50/sqft (heavy vehicles, frost-prone areas)</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Edging</label>
+      ${seg('edging', ['Aluminum Edging', 'Concrete Edging', 'No Edging'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Curves, patterns, drainage…" value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderRoofingForm() {
+  return `
+    <div class="form-group">
+      <label class="form-label">Total Roof Area (sqft)</label>
+      <input class="form-input" type="number" placeholder="e.g. 1800" value="${cfgSpecs.area}" ${inputEvt('area')}>
+      <div class="form-hint">Measure actual sloped surface area, not footprint</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Roofing Type</label>
+      ${seg('type', ['3-Tab Shingles', 'Architectural Shingles', 'Metal Roofing'])}
+      <div style="margin-top:6px;">
+        ${seg('type', ['Flat TPO', 'Flat Modified Bitumen'])}
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tear-Off</label>
+      ${seg('tearOff', ['Tear-Off Included', 'No Tear-Off'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Existing Layers</label>
+      ${seg('layers', ['1 Layer', '2 Layers', '3 Layers'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Underlayment</label>
+      ${seg('underlayment', ['Ice & Water Shield', 'Synthetic Felt', 'Standard Felt'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Skylights, flashing, valleys, vents…" value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderFenceForm() {
+  return `
+    <div class="form-group">
+      <label class="form-label">Fence Style</label>
+      ${seg('style', ['Privacy Wood', 'Vinyl Privacy', 'Chain Link', 'Split Rail'])}
+      <div style="margin-top:6px;">
+        ${seg('style', ['Aluminum', 'Cedar Board-on-Board'])}
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Total Length (ft)</label>
+      <input class="form-input" type="number" placeholder="e.g. 120" value="${cfgSpecs.length}" ${inputEvt('length')}>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Height</label>
+      ${seg('height', ['4ft', '5ft', '6ft', '8ft'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Post Size</label>
+      ${seg('postSize', ['4×4 Posts', '6×6 Posts', '2" Steel Posts'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Gates</label>
+      ${seg('gates', ['0', '1', '2', '3'])}
+      <div class="form-hint">Each gate adds ~$380 (single swing)</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Post caps, lattice, stain/paint…" value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderDeckForm() {
+  const area = ((parseFloat(cfgSpecs.length)||0)*(parseFloat(cfgSpecs.width)||0)).toFixed(1);
+  return `
+    <div class="form-group">
+      <label class="form-label">Deck Dimensions (ft)</label>
+      <div class="input-row">
+        <div class="form-group">
+          <label class="form-label">Length</label>
+          <input class="form-input" type="number" placeholder="20" value="${cfgSpecs.length}" ${inputEvt('length')}>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Width</label>
+          <input class="form-input" type="number" placeholder="12" value="${cfgSpecs.width}" ${inputEvt('width')}>
+        </div>
+      </div>
+      <div class="computed-display">Area: ${area} sqft</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Decking Material</label>
+      ${seg('material', ['Pressure Treated', 'Cedar', 'Composite (Trex)', 'PVC/Vinyl'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Railing</label>
+      ${seg('railing', ['No Railing', 'Wood Railing', 'Aluminum Railing', 'Glass Railing'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Steps</label>
+      ${seg('steps', ['0', '1', '2', '3'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Finishing</label>
+      ${seg('finishing', ['No Finishing', 'Stain & Seal', 'Paint'])}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Pergola, planters, built-in seating…" value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function renderCustomForm() {
+  return `
+    <div class="form-group">
+      <label class="form-label">Item Name <span class="required">*</span></label>
+      <input class="form-input" type="text" placeholder="e.g. Demolition, Cleanup, Haul Away…" value="${cfgSpecs.itemName||''}" ${inputEvt('itemName')}>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <input class="form-input" type="text" placeholder="Short description for the client" value="${cfgSpecs.description||''}" ${inputEvt('description')}>
+    </div>
+    <div class="input-row">
+      <div class="form-group">
+        <label class="form-label">Quantity</label>
+        <input class="form-input" type="number" placeholder="1" value="${cfgSpecs.quantity||'1'}" ${inputEvt('quantity')}>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Unit</label>
+        ${seg('unit', ['ea', 'hr', 'day', 'ft', 'sqft'])}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Unit Price ($)</label>
+        <input class="form-input" type="number" placeholder="0.00" value="${cfgSpecs.unitPrice||''}" ${inputEvt('unitPrice')}>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" type="text" placeholder="Additional details…" value="${cfgSpecs.notes||''}" ${inputEvt('notes')}>
+    </div>`;
+}
+
+function saveWorkItemFromForm() {
+  saveWorkItem(state.activeQuoteId, state.activeLocationId, cfgType, cfgSpecs, state.editingWorkItemId);
+  cfgType = null;
+  cfgSpecs = {};
+  navigate('locationDashboard', { editingWorkItemId: null, mode: 'create' });
+}
+
+function renderClientView() {
+  const q = getQuote(state.activeQuoteId);
+  if (!q) return `<div class="screen"><div style="padding:20px;color:#999;">Quote not found.</div></div>`;
+  const sub = quoteSubtotal(q);
+  const tax = quoteTax(q);
+  const total = quoteTotal(q);
+  return `
+    <div class="screen">
+      <div class="nav-bar" style="background:rgba(30,58,95,0.97);border-color:rgba(255,255,255,0.1);">
+        <button class="back-btn" style="color:#93C5FD;" onclick="goBack()">${ICON_BACK} Edit</button>
+        <span class="nav-title" style="color:#fff;">Quote Preview</span>
+        <button class="nav-action" style="color:#93C5FD;" onclick="alert('Print/Share coming in Phase 2')">Share</button>
+      </div>
+      <div class="screen-scroll">
+        <div class="client-header">
+          <div class="client-company">The Bespoke Build Co.</div>
+          <div class="client-quote-label">Quote for ${q.clientName}</div>
+          <div class="client-quote-num">${quoteNum(q.id)} · ${q.createdAt}</div>
+        </div>
+
+        <div class="client-meta-block">
+          <div class="client-meta-item">
+            <div class="client-meta-lbl">Client</div>
+            <div class="client-meta-val">${escHtml(q.clientName)}</div>
+          </div>
+          <div class="client-meta-item">
+            <div class="client-meta-lbl">Contact</div>
+            <div class="client-meta-val">${escHtml(q.phone || q.email || '—')}</div>
+          </div>
+          <div class="client-meta-item">
+            <div class="client-meta-lbl">Address</div>
+            <div class="client-meta-val">${q.address ? escHtml(q.address) + (q.city ? ', '+escHtml(q.city) : '') : '—'}</div>
+          </div>
+          <div class="client-meta-item">
+            <div class="client-meta-lbl">Valid Until</div>
+            <div class="client-meta-val">30 days</div>
+          </div>
+        </div>
+
+        ${q.locations.map(loc => {
+          const lt = locationTotal(loc);
+          return `
+          <div class="location-section">
+            <div class="location-section-header">
+              <span class="location-section-name">${escHtml(loc.name)}</span>
+              <span class="location-section-total">${fmt(lt)}</span>
+            </div>
+            ${loc.workItems.map(wi => {
+              const cfg = WORK_CONFIG[wi.type];
+              if (!cfg) return '';
+              const wiTotal = workItemTotal(wi);
+              return `
+              <div class="line-item-row">
+                <div class="line-item-info">
+                  <div class="line-item-name">${cfg.describeItem(wi.specs)}</div>
+                  <div class="line-item-detail">${cfg.detailItem(wi.specs)}</div>
+                </div>
+                <div class="line-item-amount">${fmt(wiTotal)}</div>
+              </div>`;
+            }).join('')}
+          </div>`;
+        }).join('')}
+
+        <div class="client-totals">
+          <div class="summary-row"><span class="summary-label">Subtotal</span><span class="summary-value">${fmt(sub)}</span></div>
+          <div class="summary-row"><span class="summary-label">HST (13%)</span><span class="summary-value">${fmt(tax)}</span></div>
+          <div class="totals-final-row">
+            <span class="totals-final-label">Total</span>
+            <span class="totals-final-value">${fmt(total)}</span>
+          </div>
+        </div>
+
+        <div class="client-terms">
+          <strong>Terms & Conditions</strong><br>
+          This quote is valid for 30 days from the date of issue. A 30% deposit is required to confirm the project. Remaining balance is due upon completion. All work guaranteed for 1 year from date of completion. HST #: 123456789 RT0001<br><br>
+          <strong>The Bespoke Build Co.</strong> · Markham, Ontario · 647-555-0100
+        </div>
+        <div style="height:20px;"></div>
+      </div>
+    </div>`;
+}
+
+// ===== PANEL RENDERERS =====
+
+function renderInfoPanel() {
+  const meta = SCREEN_META[state.currentScreen];
+  if (!meta) return;
+  document.getElementById('screen-badge').textContent = state.currentScreen;
+  document.getElementById('info-content').innerHTML = `
+    <div class="info-row">
+      <div class="info-row-label">Screen</div>
+      <div class="info-row-value" style="font-weight:600;color:#111;">${meta.screen}</div>
+    </div>
+    <div class="info-row">
+      <div class="info-row-label">Purpose</div>
+      <div class="info-row-value">${meta.purpose}</div>
+    </div>
+    <div class="info-row">
+      <div class="info-row-label">Key Inputs</div>
+      <div class="info-row-value"><ul>${meta.keyInputs.map(i => `<li>${i}</li>`).join('')}</ul></div>
+    </div>
+    <div class="info-row">
+      <div class="info-row-label">System Logic</div>
+      <div class="info-row-value">${meta.systemLogic}</div>
+    </div>
+    <div class="info-row">
+      <div class="info-row-label">Output / Next</div>
+      <div class="info-row-value">${meta.output}</div>
+    </div>`;
+}
+
+function renderContextPanel() {
+  const q = getQuote(state.activeQuoteId);
+  const loc = q && state.activeLocationId ? q.locations.find(l => l.id === state.activeLocationId) : null;
+  const items = loc ? loc.workItems.length : '—';
+  const locTot = loc ? fmt(locationTotal(loc)) : '—';
+  const qtTot = q ? fmt(quoteTotal(q)) : '—';
+  const configCfg = state.configType ? WORK_CONFIG[state.configType] : null;
+
+  document.getElementById('context-grid').innerHTML = `
+    <div class="context-item">
+      <div class="context-item-label">Active Quote</div>
+      <div class="context-item-value ${q ? '' : 'muted'}">${q ? quoteNum(q.id) : 'None'}</div>
+    </div>
+    <div class="context-item">
+      <div class="context-item-label">Client</div>
+      <div class="context-item-value ${q ? '' : 'muted'}" style="font-size:12px;">${q ? q.clientName.split(' ')[0] : 'None'}</div>
+    </div>
+    <div class="context-item">
+      <div class="context-item-label">Active Location</div>
+      <div class="context-item-value ${loc ? '' : 'muted'}">${loc ? loc.name : 'None'}</div>
+    </div>
+    <div class="context-item">
+      <div class="context-item-label">Config Type</div>
+      <div class="context-item-value ${configCfg ? '' : 'muted'}">${configCfg ? configCfg.icon + ' ' + configCfg.label : 'None'}</div>
+    </div>
+    <div class="context-item">
+      <div class="context-item-label">Mode</div>
+      <div class="context-item-value">${state.editingWorkItemId ? 'Edit' : 'Create'}</div>
+    </div>
+    <div class="context-item">
+      <div class="context-item-label">Location Items</div>
+      <div class="context-item-value">${items}</div>
+    </div>
+    <div class="context-item">
+      <div class="context-item-label">Location Total</div>
+      <div class="context-item-value money">${locTot}</div>
+    </div>
+    <div class="context-item">
+      <div class="context-item-label">Quote Total (w/ HST)</div>
+      <div class="context-item-value money">${qtTot}</div>
+    </div>`;
+}
+
+function updateDebugPanel() {
+  const q = getQuote(state.activeQuoteId);
+  const debugData = {
+    currentScreen: state.currentScreen,
+    mode: state.editingWorkItemId ? 'edit' : 'create',
+    activeQuoteId: state.activeQuoteId,
+    activeLocationId: state.activeLocationId,
+    configType: state.configType,
+    editingWorkItemId: state.editingWorkItemId,
+    cfgSpecs: cfgType ? cfgSpecs : null,
+    quote: q ? {
+      id: q.id,
+      clientName: q.clientName,
+      status: q.status,
+      locationCount: q.locations.length,
+      subtotal: quoteSubtotal(q).toFixed(2),
+      tax: quoteTax(q).toFixed(2),
+      total: quoteTotal(q).toFixed(2),
+      locations: q.locations.map(l => ({
+        id: l.id,
+        name: l.name,
+        itemCount: l.workItems.length,
+        total: locationTotal(l).toFixed(2)
+      }))
+    } : null
+  };
+  document.getElementById('debug-content').innerHTML = syntaxHighlight(JSON.stringify(debugData, null, 2));
+}
+
+function syntaxHighlight(json) {
+  json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function(match) {
+    let cls = 'debug-num';
+    if (/^"/.test(match)) {
+      if (/:$/.test(match)) cls = 'debug-key';
+      else cls = 'debug-str';
+    } else if (/true|false/.test(match)) cls = 'debug-bool';
+    else if (/null/.test(match)) cls = 'debug-null';
+    return '<span class="' + cls + '">' + match + '</span>';
+  });
+}
+
+// ===== HTML ESCAPE =====
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ===== MAIN RENDER =====
+function renderApp() {
+  const root = document.getElementById('screen-root');
+  switch (state.currentScreen) {
+    case 'quoteList':       root.innerHTML = renderQuoteList(); break;
+    case 'quoteSetup':      root.innerHTML = renderQuoteSetup(); break;
+    case 'quoteSummary':    root.innerHTML = renderQuoteSummary(); break;
+    case 'selectLocation':  root.innerHTML = renderSelectLocation(); break;
+    case 'locationDashboard': root.innerHTML = renderLocationDashboard(); break;
+    case 'addWork':         root.innerHTML = renderAddWork(); break;
+    case 'configureWork':   root.innerHTML = renderConfigureWork(); break;
+    case 'clientView':      root.innerHTML = renderClientView(); break;
+    default: root.innerHTML = `<div style="padding:20px;color:#999;">Screen not found: ${state.currentScreen}</div>`;
+  }
+  renderInfoPanel();
+  renderContextPanel();
+  updateDebugPanel();
+}
+
+// ===== INIT =====
+renderApp();
+
+</script>
+</body>
+</html>
